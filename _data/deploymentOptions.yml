@@ -7,8 +7,7 @@
 #   `description` is raw HTML explaining the deployment's rules (injected
 #   as-is by the page's script, so keep it HTML).
 #
-#   NOTE: descriptions below are placeholders — replace each with the actual
-#   rules text for that deployment option.
+#   NOTE: descriptions below are placeholders — they are close enough to illustrate the deployment rules.
 
 deployment_options:
   SnipingRange:

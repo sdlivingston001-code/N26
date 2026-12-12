@@ -25,4 +25,3 @@ title: Gang Deployment Options
     "{{ '/assets/images/deployment' | relative_url }}"
   );
 </script>
-

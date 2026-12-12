@@ -12,10 +12,9 @@
  *     details whose nearest enclosing `details` is that child).
  *
  * Drawer behaviour
- *   - Every time the drawer is opened it starts again from the top level:
- *     only the group names are shown. Selecting a group, or the
- *     chevron/link of an item that has children, reveals the next level
- *     down; opening one entry collapses its siblings.
+ *   - The drawer starts at the top level each time it opens. Selecting a
+ *     group, or the chevron/link of an item that has children, reveals the
+ *     next level down; opening one entry collapses its siblings.
  *   - Selecting an item shows its view. If it has children the drawer stays
  *     open so you can keep drilling; if it is a leaf the drawer closes.
  *
@@ -34,19 +33,6 @@
  *
  * No external dependencies.
  */
-
-/**
- * Convert arbitrary heading text into a URL-safe, lowercase, hyphenated id.
- * @param {string} text
- * @returns {string}
- */
-function slugify(text) {
-  return text
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
 
 /**
  * @param {Element} details - A <details> element.
@@ -71,30 +57,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawer = document.getElementById('page-nav-drawer');
   const backdrop = document.getElementById('page-nav-backdrop');
   const list = document.getElementById('page-nav-list');
-  if (!toggle || !drawer || !backdrop || !list) return;
+  if (!toggle || !closeBtn || !drawer || !backdrop || !list) return;
 
   const sections = Array.from(document.querySelectorAll('.main > details.reference-tables-collapsible'));
   if (sections.length === 0) return;
+  const nodes = [...sections, ...document.querySelectorAll('.main details[data-nav-child]')];
+  const ids = nodes.map(node => node.id);
+  if (ids.some(id => !id) || new Set(ids).size !== ids.length) {
+    console.error('Every page navigation section must have a unique id.');
+    return;
+  }
 
   const holding = document.querySelector('[data-nav-holding]');
   const links = new Map();       // node id -> drawer <a>
   const nodeItems = new Map();   // node id -> drawer <li>
+  const backgroundInert = new Map();
   let lastPath = [];
 
-  sections.forEach(section => {
-    if (!section.id) section.id = slugify(titleOf(section));
-    section.classList.add('page-nav-section');
-  });
+  sections.forEach(section => section.classList.add('page-nav-section'));
 
   /**
    * Stop a view's own heading (and any top-level heading) from toggling.
-   * Safe to call repeatedly as new nodes appear.
    */
   function bindSummaries() {
-    const nodes = [...sections, ...document.querySelectorAll('.main details[data-nav-child]')];
     nodes.forEach(node => {
-      if (node.dataset.navBound) return;
-      node.dataset.navBound = 'true';
       node.querySelector(':scope > summary').addEventListener('click', (e) => {
         if (node.classList.contains('page-nav-section') || node.classList.contains('nav-view')) {
           e.preventDefault();
@@ -157,14 +143,21 @@ document.addEventListener('DOMContentLoaded', () => {
     a.href = `#${el.id}`;
     a.textContent = titleOf(el);
     a.addEventListener('click', (e) => {
-      e.preventDefault();
-      showView(el.id);
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (window.location.hash === a.hash) showView(el.id);
       if (navChildren(el).length > 0) {
         toggleExclusive(nodeItems.get(el.id), true);
       } else {
         closeDrawer();
       }
-      history.pushState(null, '', `#${el.id}`);
+      // Native fragment navigation can blur focus when its target is inert.
+      requestAnimationFrame(() => {
+        if (drawer.classList.contains('open')) {
+          keepFocusInDrawer(a);
+        } else if (document.activeElement === document.body) {
+          toggle.focus({ preventScroll: true });
+        }
+      });
     });
     links.set(el.id, a);
     return a;
@@ -307,21 +300,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /** Open the drawer, always starting again from the top level (groups only). */
+  function keepFocusInDrawer(preferred = closeBtn) {
+    if (drawer.classList.contains('open') && !drawer.contains(document.activeElement)) {
+      (preferred.getClientRects().length ? preferred : closeBtn).focus({ preventScroll: true });
+    }
+  }
+
   function openDrawer() {
     Array.from(list.children).forEach(item => setOpen(item, false));
     drawer.scrollTop = 0;
+    drawer.inert = false;
     drawer.classList.add('open');
     backdrop.classList.add('open');
     drawer.setAttribute('aria-hidden', 'false');
     toggle.setAttribute('aria-expanded', 'true');
+    closeBtn.focus({ preventScroll: true });
+
+    for (let node = drawer; node !== document.body; node = node.parentElement) {
+      Array.from(node.parentElement.children).forEach(sibling => {
+        if (sibling === node || sibling === backdrop) return;
+        backgroundInert.set(sibling, sibling.inert);
+        sibling.inert = true;
+      });
+    }
   }
 
   function closeDrawer() {
+    if (!drawer.classList.contains('open')) return;
     drawer.classList.remove('open');
     backdrop.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
     toggle.setAttribute('aria-expanded', 'false');
+    backgroundInert.forEach((wasInert, element) => { element.inert = wasInert; });
+    backgroundInert.clear();
+    toggle.focus({ preventScroll: true });
+    drawer.inert = true;
+    drawer.setAttribute('aria-hidden', 'true');
   }
 
   toggle.addEventListener('click', () => {
@@ -334,10 +347,31 @@ document.addEventListener('DOMContentLoaded', () => {
   closeBtn.addEventListener('click', closeDrawer);
   backdrop.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDrawer();
+    if (!drawer.classList.contains('open')) return;
+    if (e.key === 'Escape') {
+      closeDrawer();
+    } else if (e.key === 'Tab') {
+      const focusable = Array.from(drawer.querySelectorAll('a[href], button:not([disabled])'))
+        .filter(element => element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  document.addEventListener('focusin', (e) => {
+    if (drawer.classList.contains('open') && !drawer.contains(e.target)) {
+      closeBtn.focus({ preventScroll: true });
+    }
   });
   window.addEventListener('hashchange', () => {
     showView(window.location.hash.replace('#', ''));
+    requestAnimationFrame(() => keepFocusInDrawer(links.get(document.querySelector('.nav-view')?.id)));
   });
 
   bindSummaries();

@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "playwright test --config _tests/playwright.config.cjs",
+    "update-rule-ids": "bundle exec jekyll build --disable-disk-cache && node _tests/update-rule-ids.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

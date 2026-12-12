@@ -14,4 +14,4 @@ A model can only have one status at a time. Where a model qualifies for more tha
 | <span id="statuses-seriously-injured">**Seriously Injured**</span> (Fighters) / <span id="statuses-seriously-damaged">**Seriously Damaged**</span> (Vehicles) | Limited actions; must make a Recovery test after activating. |
 | <span id="statuses-out-of-action-ooa">**Out of Action (OOA)**</span> | Roll on the D66 Lasting Injury (Fighters) or Lasting Damage (Vehicles) table. |
 
-See also [Nerve Tests](#nerve-tests).
+See also [Nerve Checks](#nerve-checks).

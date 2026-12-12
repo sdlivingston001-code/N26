@@ -8,3 +8,9 @@ baseurl: "/N26"
 
 plugins:
   - jekyll-seo-tag
+
+exclude:
+  - package.json
+  - package-lock.json
+  - test-results
+  - playwright-report

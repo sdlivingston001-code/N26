@@ -3,7 +3,7 @@ title: Falling
 order: 4.1
 ---
 
-## <span id="movement-falling">Falling</span>
+<h2 id="movement-falling">Falling</h2>
 
 | Distance | Result |
 | --- | --- |

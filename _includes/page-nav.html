@@ -13,13 +13,15 @@
 -->
 <button id="page-nav-toggle" class="page-nav-toggle" aria-label="Open section navigation" aria-expanded="false" aria-controls="page-nav-drawer"></button>
 <div id="page-nav-backdrop" class="page-nav-backdrop"></div>
-<nav id="page-nav-drawer" class="page-nav-drawer" aria-hidden="true">
+<div id="page-nav-drawer" class="page-nav-drawer" role="dialog" aria-modal="true" aria-labelledby="page-nav-title" aria-hidden="true" inert>
   <div class="page-nav-header">
-    <span class="page-nav-title">{{ include.title | default: "Jump to section" }}</span>
+    <span id="page-nav-title" class="page-nav-title">{{ include.title | default: "Jump to section" }}</span>
     <button id="page-nav-close" class="page-nav-close" aria-label="Close navigation"></button>
   </div>
-  <ul id="page-nav-list" class="page-nav-list"></ul>
-</nav>
+  <nav aria-label="Section navigation">
+    <ul id="page-nav-list" class="page-nav-list"></ul>
+  </nav>
+</div>
 
 <script type="module">
   import { Icons } from '{{ "/assets/js/icons.js" | relative_url }}';
