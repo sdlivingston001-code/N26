@@ -3,36 +3,26 @@ layout: default
 title: N26
 ---
 
-# This is a personal use website only.
+## This is a personal use website only
 
 ---
 
-## Randomisers...
+## Reference
 
-<span id="idx-shooting"></span>[Shooting Sequence WIP]({{ site.baseurl }}/tools/shooting.html)<br><br>
+<span class="icon icon-clipboardList" aria-hidden="true"></span>[Rule Summary]({{ site.baseurl }}/tools/rules.html)
 
----
-## Reference...
+<span class="icon icon-swords" aria-hidden="true"></span>[Gang Deployment Options]({{ site.baseurl }}/gang-deployment.html)
 
-<span id="idx-rules"></span>[Rule Summary]({{ site.baseurl }}/tools/rules.html)<br><br>
-
-<span id="idx-deployment"></span>[Gang Deployment Options]({{ site.baseurl }}/gang-deployment.html)<br><br>
+<span class="icon icon-gear" aria-hidden="true"></span>[Icons]({{ site.baseurl }}/tools/icons.html)
 
 ---
-## Third Party Tools...
 
-<span id="idx-necroraw"></span>[NecroRaw](https://www.necroraw.com.ru//)<br>
+## Third Party Tools
 
-<span id="idx-mundamanager"></span>[Munda Manager](https://www.mundamanager.com/sign-in/)<br>
+<span class="icon icon-magicWand" aria-hidden="true"></span>[NecroRaw](https://www.necroraw.com.ru//)
 
-<span id="idx-rulesnatcher"></span>[AshenQuarter Rule Snatcher](https://n23-rulesnatcher.ashenquarter.com/)<br>
+<span class="icon icon-users" aria-hidden="true"></span>[Munda Manager](https://www.mundamanager.com/sign-in/)
 
-<script type="module">
-  import { Icons } from '{{ "/assets/js/icons.js" | relative_url }}';
-  document.getElementById('idx-shooting').innerHTML = Icons.dices + ' ';
-  document.getElementById('idx-rules').innerHTML = Icons.clipboardList + ' ';
-  document.getElementById('idx-deployment').innerHTML = Icons.swords + ' ';
-  document.getElementById('idx-necroraw').innerHTML = Icons.magicWand + ' ';
-  document.getElementById('idx-mundamanager').innerHTML = Icons.users + ' ';
-  document.getElementById('idx-rulesnatcher').innerHTML = Icons.clipboardList + ' ';
-</script>
+<span class="icon icon-userCirclePlus" aria-hidden="true"></span>[AshenQuarter Rule Snatcher](https://n23-rulesnatcher.ashenquarter.com/)
+
+<span class="icon icon-clipboardList" aria-hidden="true"></span>[N26 Scenario Compendium](https://n26-compendium.underhive-tools.workers.dev/compendium/#library)

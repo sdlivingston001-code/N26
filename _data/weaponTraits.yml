@@ -18,7 +18,7 @@ weapon_traits:
   Ammo:
     name: Ammo
     description: |
-      <p><b>Ammo (X+):</b> After an attack with this weapon is resolved, roll 1D6; <u>if the result is below X</u> the weapon runs <b>Out of Ammo</b> and cannot be used again until a <b>Reload</b> action is performed. If this weapon also has the <b>Rapid Fire (X)</b> trait, this check is not made separately &mdash; instead the weapon is considered to have rolled <u>one additional ammo symbol</u> when resolving its Firepower dice.</p>
+      <p><b>Ammo (X+):</b> After an attack with this weapon is resolved, roll 1D6; <u>if the result is below X</u> the weapon runs <b>Out of Ammo</b> and cannot be used again until a <b>Reload</b> action is performed. If this weapon also has the <b>Rapid Fire (X)</b> trait, this check is not made separately - instead the weapon is considered to have rolled <u>one additional ammo symbol</u> when resolving its Firepower dice.</p>
 
   Arc:
     name: Arc
@@ -43,7 +43,7 @@ weapon_traits:
   Blast:
     name: Blast
     description: |
-      <p><b>Blast (3"/5"):</b> Can only target fighters, not empty space. If the attack hits, every model under the template &mdash; even partially &mdash; is hit. If it misses, roll a D6" and a scatter die for direction; if a "hit" is rolled along with a 1 for distance, the blast detonates on the firer instead. (Combined with Rapid Fire: subsequent blasts scatter from the final location of the first.)</p>
+      <p><b>Blast (3"/5"):</b> Can only target fighters, not empty space. If the attack hits, every model under the template (even partially) is hit. If it misses, roll a D6" and a scatter die for direction; if a "hit" is rolled along with a 1 for distance, the blast detonates on the firer instead. (Combined with Rapid Fire: subsequent blasts scatter from the final location of the first.)</p>
 
   Blaze:
     name: Blaze
@@ -83,7 +83,7 @@ weapon_traits:
   Flash:
     name: Flash
     description: |
-      <p><b>Flash:</b> If hit, the target makes an Initiative check; if failed, it gains the Blind condition &mdash; losing its ready marker, or not gaining one next round. Until it next activates, it only hits in close combat on a 6+.</p>
+      <p><b>Flash:</b> If hit, the target makes an Initiative check; if failed, it gains the Blind condition - losing its ready marker, or not gaining one next round. Until it next activates, it only hits in close combat on a 6+.</p>
 
   Gas:
     name: Gas
@@ -93,7 +93,7 @@ weapon_traits:
   Graviton_Pulse:
     name: Graviton Pulse
     description: |
-      <p><b>Graviton Pulse:</b> Instead of a wound roll, the target makes a Strength check; if failed, no armour saves are allowed. The resulting blast remains as difficult terrain &mdash; roll a D6" during the Reinforcements step each End phase, persisting into the next round on a 5+.</p>
+      <p><b>Graviton Pulse:</b> Instead of a wound roll, the target makes a Strength check; if failed, no armour saves are allowed. The resulting blast remains as difficult terrain - roll a D6" during the Reinforcements step each End phase, persisting into the next round on a 5+.</p>
 
   Heavy:
     name: Heavy
@@ -170,7 +170,7 @@ weapon_traits:
   Reckless:
     name: Reckless
     description: |
-      <p><b>Reckless:</b> Hard to aim &mdash; may hit another model. When shooting, before rolling to hit, randomly allocate the target between all friendly and enemy models within 6" of the intended target, in range and line of sight. In melee, attacks are instead randomly allocated between all models Engaged with the attacker.</p>
+      <p><b>Reckless:</b> Hard to aim - may hit another model. When shooting, before rolling to hit, randomly allocate the target between all friendly and enemy models within 6" of the intended target, in range and line of sight. In melee, attacks are instead randomly allocated between all models Engaged with the attacker.</p>
 
   Reliable:
     name: Reliable
@@ -185,7 +185,7 @@ weapon_traits:
   Scarce:
     name: Scarce
     description: |
-      <p><b>Scarce (X+):</b> Reloading is not automatic &mdash; roll X or more on a D6 to successfully reload.</p>
+      <p><b>Scarce (X+):</b> Reloading is not automatic - roll X or more on a D6 to successfully reload.</p>
 
   Shield:
     name: Shield

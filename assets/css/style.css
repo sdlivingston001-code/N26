@@ -1,38 +1,4 @@
-/* ======================
-   style.css
-   ========================
-   Master stylesheet for N26.
-   
-   Section index:
-     1.  BODY / RESET
-     2.  BOTTOM-BAR (sticky nav + roll-info strip)
-     3.  MAIN CONTENT
-     4.  TABLE STYLES (generic, weapon-profiles, row colours, zebra)
-     5.  LIST STYLES
-     6.  SUIT SELECTION DIALOG (card-suit picker + number input)
-     7.  RESULT BOX COMPONENTS (7-colour coded outcome boxes)
-     8.  INFO BOXES (income, reroll, warning, recovery, error, death, cost)
-     9.  FORM CONTROLS (selectors, inputs, dropdowns)
-    10.  BUTTONS (default + colour variants)
-    11.  MUTATION CHECK (Chaos-themed panel)
-    12.  LAYOUT UTILITIES (flex helpers, text helpers, spacing)
-    13.  NESTED CONTENT
-    14.  SECTION DIVIDERS
-    15.  TIMER DISPLAY
-    16.  INLINE SVG ICONS
-    17.  TERRITORY CHECKBOXES
-    18.  UTILITY CLASSES
-    19.  TIMER COLOURS
-    20.  HR
-    21.  INLINE TEXT EMPHASIS
-    22.  COLLAPSIBLE REFERENCE TABLES
-    23.  RESPONSIVE / MOBILE
-    24.  PAGE NAVIGATION DRAWER
-   ====================== */
-
-/* ======================
-   1. BODY / RESET
-   ====================== */
+/* Base layout */
 
 body {
   margin: 0;
@@ -49,9 +15,6 @@ p {
   line-height: 1.65;
 }
 
-/* ======================
-   2. BOTTOM-BAR
-   ====================== */
 .page-bottom-sticky {
   position: sticky;
   bottom: 0;
@@ -59,36 +22,8 @@ p {
   box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
 }
 
-#page-roll-info {
-  background: #2a2a2a;
-  color: #ddd;
-  padding: 0.4rem 1.5rem;
-}
-
 #page-roll-info:empty {
   display: none;
-}
-
-#page-roll-info .timer-display {
-  margin: 0;
-  padding: 0.25rem 0;
-  border: none;
-  background: transparent;
-  color: #ddd;
-  border-radius: 0;
-  font-size: 13px;
-}
-
-#page-roll-info .timer-green {
-  color: #6fcf7a;
-}
-
-#page-roll-info .timer-grey {
-  color: #adb5bd;
-}
-
-#page-roll-info .timer-rolls {
-  color: #ccc;
 }
 
 .bottom-bar {
@@ -130,28 +65,20 @@ p {
   }
 }
 
-/* ======================
-   3. MAIN CONTENT
-   ====================== */
-
 .main {
   padding: 2rem;
   max-width: 900px;
   margin: 0;
 }
 
-/* ======================
-   4. TABLE STYLES
-   ====================== */
+/* Tables and lists */
 
-/* Full table properties for better readability */
 table {
   border-collapse: collapse;
   width: 100%;
   margin: 1rem 0;
 }
 
-/* Table header and data cell styles */
 table th,
 table td {
   border: 1px solid #ddd;
@@ -159,79 +86,25 @@ table td {
   text-align: left;
 }
 
-/* Header row styles */
 table th {
   background-color: #333;
   color: white;
   font-weight: bold;
 }
 
-/* Narrow first column for step numbers/letters */
 table th:first-child,
 table td:first-child {
   width: 40px;
   text-align: center;
 }
 
-/* Weapon profiles table: name column should not be narrow */
-table.weapon-profiles-table th:first-child,
-table.weapon-profiles-table td:first-child {
-  width: auto;
-  text-align: left;
-}
-
-/* Centre all stat columns (2nd through 9th), leave Name (1st) and Traits (last) left-aligned */
-table.weapon-profiles-table th:not(:first-child):not(:last-child),
-table.weapon-profiles-table td:not(:first-child):not(:last-child) {
-  text-align: center;
-}
-
-/* Bold boundary around multi-profile weapon groups */
-table.weapon-profiles-table tr.group-first td {
-  border-top: 2px solid #333;
-}
-table.weapon-profiles-table tr.group-last td {
-  border-bottom: 2px solid #333;
-}
-table.weapon-profiles-table tr.group-first td:first-child,
-table.weapon-profiles-table tr.group-last td:first-child,
-table.weapon-profiles-table tr.group-mid td:first-child {
-  border-left: 2px solid #333;
-}
-table.weapon-profiles-table tr.group-first td:last-child,
-table.weapon-profiles-table tr.group-last td:last-child,
-table.weapon-profiles-table tr.group-mid td:last-child {
-  border-right: 2px solid #333;
-}
-
-/* Weapon group header row (e.g. Shotgun spanning row) */
-table.weapon-profiles-table td.weapon-group-header {
-  background-color: #fff3cd;
-  text-align: left;
-}
-
-/* Injury / treatment reference table row colours */
-tr.row-green td { background-color: #d4edda; color: #155724; }
-tr.row-blue td   { background-color: #d1ecf1; color: #0c5460; }
-tr.row-yellow td { background-color: #fff3cd; color: #856404; }
-tr.row-red td    { background-color: #f8d7da; color: #721c24; }
-tr.row-grey td   { background-color: #e2e3e5; color: #383d41; }
-tr.row-black td  { background-color: #000;    color: #fff; }
-tr.row-purple td { background-color: #ede9fe; color: #4c1d95; }
-
-/* Zebra striping for table rows */
 table tr:nth-child(even) {
   background-color: #d9d9d9;
 }
 
-/* Hover effect for table rows */
 table tr:hover {
   background-color: #c9c9c9;
 }
-
-/* ======================
-   5. LIST STYLES
-   ====================== */
 
 ol, ul {
   margin: 1rem 0;
@@ -244,285 +117,7 @@ ol li, ul li {
   padding-left: 0.5rem;
 }
 
-/* ======================
-   6. SUIT SELECTION DIALOG
-   ====================== */
-
-.suit-dialog-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10000;
-}
-
-.suit-dialog {
-  background: white;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-  max-width: 400px;
-  width: 90%;
-  text-align: center;
-}
-
-.suit-dialog h2 {
-  margin-top: 0;
-  color: #333;
-}
-
-.suit-dialog p {
-  margin-bottom: 1.5rem;
-  color: #666;
-}
-
-.suit-button-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.suit-button {
-  padding: 1rem;
-  font-size: 2rem;
-  cursor: pointer;
-  border: 2px solid #ddd;
-  border-radius: 8px;
-  background: white;
-  transition: all 0.2s;
-}
-
-.suit-button:hover {
-  border-color: #333;
-  transform: scale(1.05);
-}
-
-.suit-button .suit-symbol {
-  display: block;
-}
-
-.suit-button .suit-name {
-  display: block;
-  font-size: 0.9rem;
-  color: #666;
-}
-
-.suit-button .suit-symbol.black {
-  color: black;
-}
-
-.suit-button .suit-symbol.red {
-  color: red;
-}
-
-.suit-dialog .cancel-button {
-  padding: 0.5rem 1.5rem;
-  cursor: pointer;
-  border: 1px solid #999;
-  border-radius: 8px;
-  background: #f5f5f5;
-  color: #333;
-}
-
-.suit-dialog .cancel-button:hover {
-  background: #e5e5e5;
-}
-
-.suit-dialog .number-input-message {
-  text-align: left;
-  color: #666;
-  margin-bottom: 1.5rem;
-}
-
-.suit-dialog .number-input-field {
-  width: 80px;
-  padding: 0.5rem;
-  font-size: 1.2rem;
-  text-align: center;
-  border: 2px solid #ddd;
-  border-radius: 8px;
-  margin-bottom: 1.5rem;
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.suit-dialog .number-input-field.input-error {
-  border-color: red;
-}
-
-.number-input-buttons {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-}
-
-.suit-dialog .confirm-button {
-  padding: 0.5rem 1.5rem;
-  cursor: pointer;
-  border: 1px solid #333;
-  border-radius: 8px;
-  background: #333;
-  color: white;
-}
-
-.suit-dialog .confirm-button:hover {
-  background: #555;
-}
-
-/* ======================
-   7. RESULT BOX COMPONENTS
-   ====================== */
-
-@keyframes result-pop-in {
-  0%   { transform: translateY(-18px) scale(0.95); opacity: 0; }
-  60%  { transform: translateY(3px)   scale(1.02); opacity: 1; }
-  100% { transform: translateY(0)     scale(1);    opacity: 1; }
-}
-
-@keyframes result-fade-out {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-10px); }
-}
-
-.result-box {
-  padding: 12px;
-  border-radius: 8px;
-  border: 2px solid;
-  margin-bottom: 10px;
-  text-align: center;
-  animation: result-pop-in 0.3s ease-out both;
-}
-
-.pop-in {
-  animation: result-pop-in 0.3s ease-out both;
-}
-
-.result-box-primary {
-  padding: 15px;
-  border-width: 3px;
-}
-
-.result-box-green {
-  background-color: #d4edda;
-  border-color: #28a745;
-  color: #155724;
-}
-
-.result-box-blue {
-  background-color: #d1ecf1;
-  border-color: #17a2b8;
-  color: #0c5460;
-}
-
-.result-box-yellow {
-  background-color: #fff3cd;
-  border-color: #ffc107;
-  color: #856404;
-}
-
-.result-box-red {
-  background-color: #f8d7da;
-  border-color: #dc3545;
-  color: #721c24;
-}
-
-.result-box-purple {
-  background-color: #e7d4f0;
-  border-color: #9c27b0;
-  color: #4a148c;
-}
-
-.result-box-grey {
-  background-color: #e2e3e5;
-  border-color: #6c757d;
-  color: #383d41;
-}
-
-.result-box-black {
-  background-color: #000;
-  border-color: #000;
-  color: #fff;
-}
-
-/* Result box heading colors */
-.result-box-green .result-heading { color: #0c5c2c; }
-.result-box-blue .result-heading { color: #074b57; }
-.result-box-yellow .result-heading { color: #533f03; }
-.result-box-red .result-heading { color: #491217; }
-.result-box-purple .result-heading { color: #311b92; }
-.result-box-grey .result-heading { color: #1b1e21; }
-.result-box-black .result-heading { color: #fff; }
-
-.result-name {
-  font-size: 1.1em;
-  margin-bottom: 5px;
-}
-
-.result-roll {
-  margin-bottom: 5px;
-}
-
-.result-effect {
-  margin-top: 8px;
-  line-height: 1.5;
-}
-
-/* ======================
-   8. INFO BOXES
-   ====================== */
-
-.info-box {
-  padding: 10px;
-  border-radius: 8px;
-  border: 2px solid;
-  margin-top: 10px;
-}
-
-.income-box {
-  background-color: #fff3cd;
-  border-color: #ffc107;
-  color: #856404;
-}
-
-.reroll-box {
-  background-color: #e7d4f0;
-  border-color: #9c27b0;
-  color: #4a148c;
-}
-
-.reroll-history-box {
-  background-color: #d4e7f0;
-  border-color: #2196f3;
-  color: #0d47a1;
-}
-
-.warning-box {
-  background-color: #fff3cd;
-  border-color: #ffc107;
-  color: #856404;
-  margin-top: 15px;
-}
-
-.recovery-box {
-  background-color: #f8d7da;
-  border-color: #dc3545;
-  color: #721c24;
-  margin-top: 15px;
-}
-
-.glitch-tag {
-  background-color: #ede9fe;
-  border-color: #6a0dad;
-  color: #4c1d95;
-  margin-top: 15px;
-}
+/* Deployment and shared controls */
 
 .error-box {
   background-color: #f8d7da;
@@ -531,60 +126,10 @@ ol li, ul li {
   padding: 20px;
 }
 
-.death-box {
-  background-color: #000;
-  border: 2px solid #000;
-  border-radius: 8px;
-  color: #fff;
-  text-align: center;
-  margin-top: 20px;
-  padding: 20px;
-  animation: result-pop-in 0.2s ease-out;
-}
-
-.cost-box {
-  background-color: #fff3cd;
-  border: 3px solid #ffc107;
-  border-radius: 8px;
-  color: #856404;
-  text-align: center;
-  margin-top: 20px;
-  padding: 20px;
-}
-
-.cost-box h2 {
-  margin-top: 0;
-  color: #856404;
-}
-
-.cost-box h1 {
-  color: #533f03;
-  margin: 20px 0;
-}
-
-/* ======================
-   9. FORM CONTROLS
-   ====================== */
-
 .selector-wrapper {
   display: flex;
   align-items: center;
   margin-bottom: 20px;
-}
-
-.selector-wrapper .btn {
-  width: auto;
-  flex-shrink: 0;
-}
-
-.selector-wrapper.with-divider {
-  padding-bottom: 20px;
-  border-bottom: 2px solid #ccc;
-}
-
-.selector-label {
-  font-weight: bold;
-  margin-right: 10px;
 }
 
 .select-input {
@@ -597,39 +142,15 @@ ol li, ul li {
   max-width: 100%;
 }
 
-.select-input-small {
-  padding: 5px;
-  font-size: 16px; /* 16px minimum prevents iOS auto-zoom */
-}
-
-.suit-dialog .skill-dialog-select {
-  width: 80%;
-  margin-left: auto;
-  margin-right: auto;
-  display: block;
-}
-
 @keyframes btn-click-flash {
   0%   { box-shadow: inset 0 0 0 200px rgba(220, 53, 69, 0.65); }
   100% { box-shadow: inset 0 0 0 200px rgba(220, 53, 69, 0); }
 }
 
-.roll-cogitating {
-  text-align: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-  font-style: normal;
-  padding: 48px 48px;
-}
-
-/* ======================
-   10. BUTTONS
-   ====================== */
-
 .btn {
   padding: 16px 48px;
   font-size: 18px;
-  border: 2px solid black; /* added this line */
+  border: 2px solid black;
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
@@ -648,153 +169,6 @@ ol li, ul li {
   animation: btn-click-flash 1.5s ease-out forwards;
 }
 
-.btn-primary {
-  background-color: #007bff;
-  color: white;
-}
-
-.btn-primary:hover {
-  background-color: #0056b3;
-}
-
-.btn-success {
-  background-color: #28a745;
-  color: white;
-}
-
-.btn-danger {
-  background-color: #dc3545;
-  color: white;
-}
-
-.btn-secondary {
-  background-color: #6c757d;
-  color: white;
-}
-
-.btn-amber {
-  background-color: #e67e00;
-  color: white;
-  border-color: #b36000;
-}
-
-.btn-amber:hover {
-  background-color: #cf7000;
-}
-
-.btn-chaos {
-  background-color: #9735dc;
-  color: white;
-  border-color: #2a0048;
-}
-
-.btn-chaos:hover {
-  background-color: #5a0b99;
-}
-
-.btn-chaos:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* ======================
-   11. MUTATION CHECK
-   ====================== */
-
-.mutation-test-panel {
-  background-color: #1a0a2e;
-  border: 1px solid #6a0dad;
-  border-radius: 6px;
-  padding: 16px;
-  color: #e0d0ff;
-}
-
-.mutation-test-panel h3 {
-  color: #c084fc;
-}
-
-.mutation-test-panel p {
-  color: #c9b8e8;
-}
-
-.mutation-modifiers {
-  margin-bottom: 12px;
-}
-
-.mutation-modifiers .territory-item label {
-  color: #d8b4fe;
-  gap: 8px;
-}
-
-.mutation-roll-result {
-  margin-top: 12px;
-  padding: 8px 12px;
-  border-radius: 4px;
-  font-weight: bold;
-}
-
-.mutation-success {
-  background-color: #3b1a6e;
-  color: #d8b4fe;
-  border-left: 4px solid #a855f7;
-}
-
-.mutation-fail {
-  background-color: #1f1f1f;
-  color: #9ca3af;
-  border-left: 4px solid #4b5563;
-}
-
-.chaos-spawn-note {
-  background-color: #2a0a2a;
-  border: 1px solid #dc2626;
-  border-radius: 4px;
-  padding: 8px 12px;
-  color: #f3e8ff;
-  font-size: 0.9em;
-}
-
-.glitch-count-note {
-  background-color: #1a2a3a;
-  border-left: 4px solid #6a0dad;
-  border-radius: 4px;
-  padding: 6px 12px;
-  color: #c084fc;
-  font-size: 0.9em;
-  margin-top: 8px;
-}
-
-/* ======================
-   12. LAYOUT UTILITIES
-   ====================== */
-
-.flex-center {
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.flex-row-center {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 15px;
-}
-
-.input-flex {
-  flex: 1;
-  min-width: 300px;
-}
-
-.text-center {
-  text-align: center;
-}
-
-.text-right {
-  text-align: right;
-}
-
 .text-muted {
   color: #666;
   font-size: 0.9em;
@@ -804,200 +178,8 @@ ol li, ul li {
   font-size: 0.9em;
 }
 
-.text-danger {
-  color: #dc3545;
-}
-
-.text-capitalize {
-  text-transform: capitalize;
-}
-
-.text-base {
-  font-size: 1rem;
-}
-
-.scrollable-box {
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-.mt-5 { margin-top: 5px; }
-.mt-10 { margin-top: 10px; }
-.mt-15 { margin-top: 15px; }
 .mt-20 { margin-top: 20px; }
-.mt-30 { margin-top: 30px; }
 
-.mb-5 { margin-bottom: 5px; }
-.mb-10 { margin-bottom: 10px; }
-.mb-15 { margin-bottom: 15px; }
-.mb-20 { margin-bottom: 20px; }
-.mb-30 { margin-bottom: 30px; }
-
-.ml-10 { margin-left: 10px; }
-
-.mt-0 { margin-top: 0; }
-.mb-0 { margin-bottom: 0; }
-
-/* ======================
-   13. NESTED CONTENT
-   ====================== */
-
-.nested-content {
-  margin-top: 15px;
-  padding-left: 15px;
-  border-left: 3px solid #6c757d;
-}
-
-.nested-title {
-  margin-bottom: 8px;
-  color: #495057;
-}
-
-.additional-injuries-container {
-  margin-top: 20px;
-}
-
-.additional-injuries-container h4 {
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-
-/* ======================
-   14. SECTION DIVIDERS
-   ====================== */
-
-.section-divider {
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 2px solid #ccc;
-}
-
-/* ======================
-   15. TIMER DISPLAY
-   ====================== */
-
-.timer-display {
-  padding: 10px;
-  margin-bottom: 15px;
-  margin-top: 15px;
-  background-color: #f8f9fa;
-  border: 1px solid #dee2e6;
-  border-radius: 4px;
-  font-family: monospace;
-  font-size: 14px;
-  display: block;
-}
-
-.timer-display.hidden {
-  display: none;
-}
-
-.timer-green {
-  color: #28a745;
-}
-
-.timer-grey {
-  color: #6c757d;
-}
-
-.timer-rolls {
-  margin-top: 4px;
-  font-size: 13px;
-  color: #333;
-}
-
-.timer-rolls-prev {
-  color: #999;
-}
-
-/* ======================
-   16. INLINE SVG ICONS
-   ====================== */
-
-svg[xmlns] {
-  display: inline-block;
-  vertical-align: -0.15em;
-}
-
-/* ======================
-   17. TERRITORY CHECKBOXES
-   ====================== */
-
-.territory-level-section {
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  column-count: 2;
-  column-gap: 16px;
-}
-
-.territory-item {
-  break-inside: avoid;
-  margin-bottom: 4px;
-}
-
-.territory-item label {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 4px;
-}
-
-.territory-item input[type="checkbox"] {
-  margin-right: 8px;
-  cursor: pointer;
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-.territory-count-input {
-  display: inline-block;
-  width: 50px;
-  margin-left: 4px;
-  padding: 2px 4px;
-  text-align: center;
-  font-size: 0.9em;
-  border: 1px solid #333;
-  background-color: #f5f5f5;
-  color: #000;
-  border-radius: 3px;
-}
-
-.territory-count-input::-webkit-inner-spin-button,
-.territory-count-input::-webkit-outer-spin-button {
-  opacity: 1;
-}
-
-/* ======================
-   18. UTILITY CLASSES
-   ====================== */
-
-.hidden {
-  display: none;
-}
-
-.show {
-  display: block;
-}
-
-.bold {
-  font-weight: bold;
-}
-
-.monospace {
-  font-family: monospace;
-}
-
-.table-footnote {
-  font-size: 0.85em;
-  font-style: italic;
-  margin-top: 8px;
-  opacity: 0.8;
-}
-
-/* Shaded note calling out a related rule (e.g. a cross-reference to another
-   Subtype/skill's effect) rather than the entry's own defining text. */
 .related-rule-note {
   background-color: rgba(108, 117, 125, 0.08);
   border-left: 3px solid #6c757d;
@@ -1006,61 +188,147 @@ svg[xmlns] {
   margin-top: 8px;
 }
 
-/* ======================
-   19. HR
-   ====================== */
+/* Inline icons */
 
-.hr-dark {
-  border-color: #444;
+svg[xmlns] {
+  display: inline-block;
+  vertical-align: -0.15em;
 }
 
-/* ======================
-   20. INLINE TEXT EMPHASIS
-   ====================== */
-
-/*
-  Inline semantic chips for use inside descriptive text.
-  Usage: <span class="text-trigger">When activated</span>
-         <span class="text-restriction">Cannot be used</span>
-         <span class="text-keyword">Seriously Injured</span>
-*/
-
-.text-trigger,
-.text-restriction,
-.text-keyword {
-  display: inline;
-  padding: 1px 5px;
-  border-radius: 3px;
-  font-weight: 600;
-  font-size: 0.9em;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+.icon::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.25em;
+  vertical-align: -0.15em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-mask) center / contain no-repeat;
+  mask: var(--icon-mask) center / contain no-repeat;
 }
 
-/* Trigger — warm amber; signals a condition that fires an effect */
-.text-trigger {
-  background-color: rgba(230, 126, 0, 0.13);
-  color: #8f4000;
-  border: 1px solid rgba(230, 126, 0, 0.45);
+.icon-list::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M24%2C64a8%2C8%2C0%2C0%2C1%2C8-8H224a8%2C8%2C0%2C0%2C1%2C0%2C16H32A8%2C8%2C0%2C0%2C1%2C24%2C64Zm200%2C56H32a8%2C8%2C0%2C0%2C0%2C0%2C16H224a8%2C8%2C0%2C0%2C0%2C0-16Zm0%2C64H32a8%2C8%2C0%2C0%2C0%2C0%2C16H224a8%2C8%2C0%2C0%2C0%2C0-16Z%22%2F%3E%3C%2Fsvg%3E");
 }
 
-/* Restriction — crimson; signals a prohibition or hard limit */
-.text-restriction {
-  background-color: rgba(220, 53, 69, 0.1);
-  color: #8b1a24;
-  border: 1px solid rgba(220, 53, 69, 0.38);
+.icon-x::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M205.66%2C194.34a8%2C8%2C0%2C0%2C1-11.32%2C11.32L128%2C139.31%2C61.66%2C205.66a8%2C8%2C0%2C0%2C1-11.32-11.32L116.69%2C128%2C50.34%2C61.66A8%2C8%2C0%2C0%2C1%2C61.66%2C50.34L128%2C116.69l66.34-66.35a8%2C8%2C0%2C0%2C1%2C11.32%2C11.32L139.31%2C128Z%22%2F%3E%3C%2Fsvg%3E");
 }
 
-/* Keyword — dark slate; signals a defined game term */
-.text-keyword {
-  background-color: rgba(51, 51, 51, 0.07);
-  color: #222;
-  border: 1px solid rgba(51, 51, 51, 0.28);
+.icon-timer::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M128%2C40a96%2C96%2C0%2C1%2C0%2C96%2C96A96.11%2C96.11%2C0%2C0%2C0%2C128%2C40Zm0%2C176a80%2C80%2C0%2C1%2C1%2C80-80A80.09%2C80.09%2C0%2C0%2C1%2C128%2C216ZM173.66%2C90.34a8%2C8%2C0%2C0%2C1%2C0%2C11.32l-40%2C40a8%2C8%2C0%2C0%2C1-11.32-11.32l40-40A8%2C8%2C0%2C0%2C1%2C173.66%2C90.34ZM96%2C16a8%2C8%2C0%2C0%2C1%2C8-8h48a8%2C8%2C0%2C0%2C1%2C0%2C16H104A8%2C8%2C0%2C0%2C1%2C96%2C16Z%22%2F%3E%3C%2Fsvg%3E");
 }
 
-/* ======================
-   21. COLLAPSIBLE REFERENCE TABLES
-   ====================== */
+.icon-dices::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M192%2C32H64A32%2C32%2C0%2C0%2C0%2C32%2C64V192a32%2C32%2C0%2C0%2C0%2C32%2C32H192a32%2C32%2C0%2C0%2C0%2C32-32V64A32%2C32%2C0%2C0%2C0%2C192%2C32Zm16%2C160a16%2C16%2C0%2C0%2C1-16%2C16H64a16%2C16%2C0%2C0%2C1-16-16V64A16%2C16%2C0%2C0%2C1%2C64%2C48H192a16%2C16%2C0%2C0%2C1%2C16%2C16ZM104%2C84A12%2C12%2C0%2C1%2C1%2C92%2C72%2C12%2C12%2C0%2C0%2C1%2C104%2C84Zm72%2C0a12%2C12%2C0%2C1%2C1-12-12A12%2C12%2C0%2C0%2C1%2C176%2C84Zm-72%2C44a12%2C12%2C0%2C1%2C1-12-12A12%2C12%2C0%2C0%2C1%2C104%2C128Zm72%2C0a12%2C12%2C0%2C1%2C1-12-12A12%2C12%2C0%2C0%2C1%2C176%2C128Zm-72%2C44a12%2C12%2C0%2C1%2C1-12-12A12%2C12%2C0%2C0%2C1%2C104%2C172Zm72%2C0a12%2C12%2C0%2C1%2C1-12-12A12%2C12%2C0%2C0%2C1%2C176%2C172Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-warning::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M236.8%2C188.09%2C149.35%2C36.22h0a24.76%2C24.76%2C0%2C0%2C0-42.7%2C0L19.2%2C188.09a23.51%2C23.51%2C0%2C0%2C0%2C0%2C23.72A24.35%2C24.35%2C0%2C0%2C0%2C40.55%2C224h174.9a24.35%2C24.35%2C0%2C0%2C0%2C21.33-12.19A23.51%2C23.51%2C0%2C0%2C0%2C236.8%2C188.09ZM222.93%2C203.8a8.5%2C8.5%2C0%2C0%2C1-7.48%2C4.2H40.55a8.5%2C8.5%2C0%2C0%2C1-7.48-4.2%2C7.59%2C7.59%2C0%2C0%2C1%2C0-7.72L120.52%2C44.21a8.75%2C8.75%2C0%2C0%2C1%2C15%2C0l87.45%2C151.87A7.59%2C7.59%2C0%2C0%2C1%2C222.93%2C203.8ZM120%2C144V104a8%2C8%2C0%2C0%2C1%2C16%2C0v40a8%2C8%2C0%2C0%2C1-16%2C0Zm20%2C36a12%2C12%2C0%2C1%2C1-12-12A12%2C12%2C0%2C0%2C1%2C140%2C180Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-hospital::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M248%2C208h-8V128a16%2C16%2C0%2C0%2C0-16-16H168V48a16%2C16%2C0%2C0%2C0-16-16H56A16%2C16%2C0%2C0%2C0%2C40%2C48V208H32a8%2C8%2C0%2C0%2C0%2C0%2C16H248a8%2C8%2C0%2C0%2C0%2C0-16Zm-24-80v80H168V128ZM56%2C48h96V208H136V160a8%2C8%2C0%2C0%2C0-8-8H80a8%2C8%2C0%2C0%2C0-8%2C8v48H56Zm64%2C160H88V168h32ZM72%2C96a8%2C8%2C0%2C0%2C1%2C8-8H96V72a8%2C8%2C0%2C0%2C1%2C16%2C0V88h16a8%2C8%2C0%2C0%2C1%2C0%2C16H112v16a8%2C8%2C0%2C0%2C1-16%2C0V104H80A8%2C8%2C0%2C0%2C1%2C72%2C96Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-skull::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M92%2C104a28%2C28%2C0%2C1%2C0%2C28%2C28A28%2C28%2C0%2C0%2C0%2C92%2C104Zm0%2C40a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C92%2C144Zm72-40a28%2C28%2C0%2C1%2C0%2C28%2C28A28%2C28%2C0%2C0%2C0%2C164%2C104Zm0%2C40a12%2C12%2C0%2C1%2C1%2C12-12A12%2C12%2C0%2C0%2C1%2C164%2C144ZM128%2C16C70.65%2C16%2C24%2C60.86%2C24%2C116c0%2C34.1%2C18.27%2C66%2C48%2C84.28V216a16%2C16%2C0%2C0%2C0%2C16%2C16h80a16%2C16%2C0%2C0%2C0%2C16-16V200.28C213.73%2C182%2C232%2C150.1%2C232%2C116%2C232%2C60.86%2C185.35%2C16%2C128%2C16Zm44.12%2C172.69a8%2C8%2C0%2C0%2C0-4.12%2C7V216H152V192a8%2C8%2C0%2C0%2C0-16%2C0v24H120V192a8%2C8%2C0%2C0%2C0-16%2C0v24H88V195.69a8%2C8%2C0%2C0%2C0-4.12-7C56.81%2C173.69%2C40%2C145.84%2C40%2C116c0-46.32%2C39.48-84%2C88-84s88%2C37.68%2C88%2C84C216%2C145.83%2C199.19%2C173.69%2C172.12%2C188.69Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-rotateCcw::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M224%2C128a96%2C96%2C0%2C0%2C1-94.71%2C96H128A95.38%2C95.38%2C0%2C0%2C1%2C62.1%2C197.8a8%2C8%2C0%2C0%2C1%2C11-11.63A80%2C80%2C0%2C1%2C0%2C71.43%2C71.39a3.07%2C3.07%2C0%2C0%2C1-.26.25L44.59%2C96H72a8%2C8%2C0%2C0%2C1%2C0%2C16H24a8%2C8%2C0%2C0%2C1-8-8V56a8%2C8%2C0%2C0%2C1%2C16%2C0V85.8L60.25%2C60A96%2C96%2C0%2C0%2C1%2C224%2C128Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-zap::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M215.79%2C118.17a8%2C8%2C0%2C0%2C0-5-5.66L153.18%2C90.9l14.66-73.33a8%2C8%2C0%2C0%2C0-13.69-7l-112%2C120a8%2C8%2C0%2C0%2C0%2C3%2C13l57.63%2C21.61L88.16%2C238.43a8%2C8%2C0%2C0%2C0%2C13.69%2C7l112-120A8%2C8%2C0%2C0%2C0%2C215.79%2C118.17ZM109.37%2C214l10.47-52.38a8%2C8%2C0%2C0%2C0-5-9.06L62%2C132.71l84.62-90.66L136.16%2C94.43a8%2C8%2C0%2C0%2C0%2C5%2C9.06l52.8%2C19.8Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-arrowRight::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M221.66%2C133.66l-72%2C72a8%2C8%2C0%2C0%2C1-11.32-11.32L196.69%2C136H40a8%2C8%2C0%2C0%2C1%2C0-16H196.69L138.34%2C61.66a8%2C8%2C0%2C0%2C1%2C11.32-11.32l72%2C72A8%2C8%2C0%2C0%2C1%2C221.66%2C133.66Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-save::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M219.31%2C72%2C184%2C36.69A15.86%2C15.86%2C0%2C0%2C0%2C172.69%2C32H48A16%2C16%2C0%2C0%2C0%2C32%2C48V208a16%2C16%2C0%2C0%2C0%2C16%2C16H208a16%2C16%2C0%2C0%2C0%2C16-16V83.31A15.86%2C15.86%2C0%2C0%2C0%2C219.31%2C72ZM168%2C208H88V152h80Zm40%2C0H184V152a16%2C16%2C0%2C0%2C0-16-16H88a16%2C16%2C0%2C0%2C0-16%2C16v56H48V48H172.69L208%2C83.31ZM160%2C72a8%2C8%2C0%2C0%2C1-8%2C8H96a8%2C8%2C0%2C0%2C1%2C0-16h56A8%2C8%2C0%2C0%2C1%2C160%2C72Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-hourglass::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M200%2C75.64V40a16%2C16%2C0%2C0%2C0-16-16H72A16%2C16%2C0%2C0%2C0%2C56%2C40V76a16.07%2C16.07%2C0%2C0%2C0%2C6.4%2C12.8L114.67%2C128%2C62.4%2C167.2A16.07%2C16.07%2C0%2C0%2C0%2C56%2C180v36a16%2C16%2C0%2C0%2C0%2C16%2C16H184a16%2C16%2C0%2C0%2C0%2C16-16V180.36a16.09%2C16.09%2C0%2C0%2C0-6.35-12.77L141.27%2C128l52.38-39.6A16.05%2C16.05%2C0%2C0%2C0%2C200%2C75.64ZM184%2C216H72V180l56-42%2C56%2C42.35Zm0-140.36L128%2C118%2C72%2C76V40H184Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-circleCheck::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M173.66%2C98.34a8%2C8%2C0%2C0%2C1%2C0%2C11.32l-56%2C56a8%2C8%2C0%2C0%2C1-11.32%2C0l-24-24a8%2C8%2C0%2C0%2C1%2C11.32-11.32L112%2C148.69l50.34-50.35A8%2C8%2C0%2C0%2C1%2C173.66%2C98.34ZM232%2C128A104%2C104%2C0%2C1%2C1%2C128%2C24%2C104.11%2C104.11%2C0%2C0%2C1%2C232%2C128Zm-16%2C0a88%2C88%2C0%2C1%2C0-88%2C88A88.1%2C88.1%2C0%2C0%2C0%2C216%2C128Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-users::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M117.25%2C157.92a60%2C60%2C0%2C1%2C0-66.5%2C0A95.83%2C95.83%2C0%2C0%2C0%2C3.53%2C195.63a8%2C8%2C0%2C1%2C0%2C13.4%2C8.74%2C80%2C80%2C0%2C0%2C1%2C134.14%2C0%2C8%2C8%2C0%2C0%2C0%2C13.4-8.74A95.83%2C95.83%2C0%2C0%2C0%2C117.25%2C157.92ZM40%2C108a44%2C44%2C0%2C1%2C1%2C44%2C44A44.05%2C44.05%2C0%2C0%2C1%2C40%2C108Zm210.14%2C98.7a8%2C8%2C0%2C0%2C1-11.07-2.33A79.83%2C79.83%2C0%2C0%2C0%2C172%2C168a8%2C8%2C0%2C0%2C1%2C0-16%2C44%2C44%2C0%2C1%2C0-16.34-84.87%2C8%2C8%2C0%2C1%2C1-5.94-14.85%2C60%2C60%2C0%2C0%2C1%2C55.53%2C105.64%2C95.83%2C95.83%2C0%2C0%2C1%2C47.22%2C37.71A8%2C8%2C0%2C0%2C1%2C250.14%2C206.7Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-medal::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C96A88%2C88%2C0%2C1%2C0%2C72%2C163.83V240a8%2C8%2C0%2C0%2C0%2C11.58%2C7.16L128%2C225l44.43%2C22.21A8.07%2C8.07%2C0%2C0%2C0%2C176%2C248a8%2C8%2C0%2C0%2C0%2C8-8V163.83A87.85%2C87.85%2C0%2C0%2C0%2C216%2C96ZM56%2C96a72%2C72%2C0%2C1%2C1%2C72%2C72A72.08%2C72.08%2C0%2C0%2C1%2C56%2C96ZM168%2C227.06l-36.43-18.21a8%2C8%2C0%2C0%2C0-7.16%2C0L88%2C227.06V174.37a87.89%2C87.89%2C0%2C0%2C0%2C80%2C0ZM128%2C152A56%2C56%2C0%2C1%2C0%2C72%2C96%2C56.06%2C56.06%2C0%2C0%2C0%2C128%2C152Zm0-96A40%2C40%2C0%2C1%2C1%2C88%2C96%2C40%2C40%2C0%2C0%2C1%2C128%2C56Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-star::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M239.18%2C97.26A16.38%2C16.38%2C0%2C0%2C0%2C224.92%2C86l-59-4.76L143.14%2C26.15a16.36%2C16.36%2C0%2C0%2C0-30.27%2C0L90.11%2C81.23%2C31.08%2C86a16.46%2C16.46%2C0%2C0%2C0-9.37%2C28.86l45%2C38.83L53%2C211.75a16.38%2C16.38%2C0%2C0%2C0%2C24.5%2C17.82L128%2C198.49l50.53%2C31.08A16.4%2C16.4%2C0%2C0%2C0%2C203%2C211.75l-13.76-58.07%2C45-38.83A16.43%2C16.43%2C0%2C0%2C0%2C239.18%2C97.26Zm-15.34%2C5.47-48.7%2C42a8%2C8%2C0%2C0%2C0-2.56%2C7.91l14.88%2C62.8a.37.37%2C0%2C0%2C1-.17.48c-.18.14-.23.11-.38%2C0l-54.72-33.65a8%2C8%2C0%2C0%2C0-8.38%2C0L69.09%2C215.94c-.15.09-.19.12-.38%2C0a.37.37%2C0%2C0%2C1-.17-.48l14.88-62.8a8%2C8%2C0%2C0%2C0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8%2C8%2C0%2C0%2C0%2C103%2C91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153%2C91.86a8%2C8%2C0%2C0%2C0%2C6.75%2C4.92l63.92%2C5.16c.15%2C0%2C.24%2C0%2C.33.29S224%2C102.63%2C223.84%2C102.73Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-swords::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C32H152a8%2C8%2C0%2C0%2C0-6.34%2C3.12l-64%2C83.21L72%2C108.69a16%2C16%2C0%2C0%2C0-22.64%2C0l-12.69%2C12.7a16%2C16%2C0%2C0%2C0%2C0%2C22.63l20%2C20-28%2C28a16%2C16%2C0%2C0%2C0%2C0%2C22.63l12.69%2C12.68a16%2C16%2C0%2C0%2C0%2C22.62%2C0l28-28%2C20%2C20a16%2C16%2C0%2C0%2C0%2C22.64%2C0l12.69-12.7a16%2C16%2C0%2C0%2C0%2C0-22.63l-9.64-9.64%2C83.21-64A8%2C8%2C0%2C0%2C0%2C224%2C104V40A8%2C8%2C0%2C0%2C0%2C216%2C32ZM52.69%2C216%2C40%2C203.32l28-28L80.68%2C188Zm70.61-8L48%2C132.71%2C60.7%2C120%2C136%2C195.31ZM208%2C100.06l-81.74%2C62.88L115.32%2C152l50.34-50.34a8%2C8%2C0%2C0%2C0-11.32-11.31L104%2C140.68%2C93.07%2C129.74%2C155.94%2C48H208Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-shield::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M208%2C40H48A16%2C16%2C0%2C0%2C0%2C32%2C56v56c0%2C52.72%2C25.52%2C84.67%2C46.93%2C102.19%2C23.06%2C18.86%2C46%2C25.27%2C47%2C25.53a8%2C8%2C0%2C0%2C0%2C4.2%2C0c1-.26%2C23.91-6.67%2C47-25.53C198.48%2C196.67%2C224%2C164.72%2C224%2C112V56A16%2C16%2C0%2C0%2C0%2C208%2C40Zm0%2C72c0%2C37.07-13.66%2C67.16-40.6%2C89.42A129.3%2C129.3%2C0%2C0%2C1%2C128%2C223.62a128.25%2C128.25%2C0%2C0%2C1-38.92-21.81C61.82%2C179.51%2C48%2C149.3%2C48%2C112l0-56%2C160%2C0Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-briefcase::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C56H176V48a24%2C24%2C0%2C0%2C0-24-24H104A24%2C24%2C0%2C0%2C0%2C80%2C48v8H40A16%2C16%2C0%2C0%2C0%2C24%2C72V200a16%2C16%2C0%2C0%2C0%2C16%2C16H216a16%2C16%2C0%2C0%2C0%2C16-16V72A16%2C16%2C0%2C0%2C0%2C216%2C56ZM96%2C48a8%2C8%2C0%2C0%2C1%2C8-8h48a8%2C8%2C0%2C0%2C1%2C8%2C8v8H96ZM216%2C72v41.61A184%2C184%2C0%2C0%2C1%2C128%2C136a184.07%2C184.07%2C0%2C0%2C1-88-22.38V72Zm0%2C128H40V131.64A200.19%2C200.19%2C0%2C0%2C0%2C128%2C152a200.25%2C200.25%2C0%2C0%2C0%2C88-20.37V200ZM104%2C112a8%2C8%2C0%2C0%2C1%2C8-8h32a8%2C8%2C0%2C0%2C1%2C0%2C16H112A8%2C8%2C0%2C0%2C1%2C104%2C112Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-clipboardList::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M168%2C152a8%2C8%2C0%2C0%2C1-8%2C8H96a8%2C8%2C0%2C0%2C1%2C0-16h64A8%2C8%2C0%2C0%2C1%2C168%2C152Zm-8-40H96a8%2C8%2C0%2C0%2C0%2C0%2C16h64a8%2C8%2C0%2C0%2C0%2C0-16Zm56-64V216a16%2C16%2C0%2C0%2C1-16%2C16H56a16%2C16%2C0%2C0%2C1-16-16V48A16%2C16%2C0%2C0%2C1%2C56%2C32H92.26a47.92%2C47.92%2C0%2C0%2C1%2C71.48%2C0H200A16%2C16%2C0%2C0%2C1%2C216%2C48ZM96%2C64h64a32%2C32%2C0%2C0%2C0-64%2C0ZM200%2C48H173.25A47.93%2C47.93%2C0%2C0%2C1%2C176%2C64v8a8%2C8%2C0%2C0%2C1-8%2C8H88a8%2C8%2C0%2C0%2C1-8-8V64a47.93%2C47.93%2C0%2C0%2C1%2C2.75-16H56V216H200Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-clockCounterClockwise::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M136%2C80v43.47l36.12%2C21.67a8%2C8%2C0%2C0%2C1-8.24%2C13.72l-40-24A8%2C8%2C0%2C0%2C1%2C120%2C128V80a8%2C8%2C0%2C0%2C1%2C16%2C0Zm-8-48A95.44%2C95.44%2C0%2C0%2C0%2C60.08%2C60.15C52.81%2C67.51%2C46.35%2C74.59%2C40%2C82V64a8%2C8%2C0%2C0%2C0-16%2C0v40a8%2C8%2C0%2C0%2C0%2C8%2C8H72a8%2C8%2C0%2C0%2C0%2C0-16H49c7.15-8.42%2C14.27-16.35%2C22.39-24.57a80%2C80%2C0%2C1%2C1%2C1.66%2C114.75%2C8%2C8%2C0%2C1%2C0-11%2C11.64A96%2C96%2C0%2C1%2C0%2C128%2C32Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-moneyWavy::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M244.24%2C60a8%2C8%2C0%2C0%2C0-7.75-.4c-42.93%2C21-73.59%2C11.16-106%2C.78-34-10.89-69.25-22.14-117.95%2C1.64A8%2C8%2C0%2C0%2C0%2C8%2C69.24V189.17a8%2C8%2C0%2C0%2C0%2C11.51%2C7.19c42.93-21%2C73.59-11.16%2C106.05-.78%2C19.24%2C6.15%2C38.84%2C12.42%2C61%2C12.42%2C17.09%2C0%2C35.73-3.72%2C56.91-14.06a8%2C8%2C0%2C0%2C0%2C4.49-7.18V66.83A8%2C8%2C0%2C0%2C0%2C244.24%2C60ZM232%2C181.67c-40.6%2C18.17-70.25%2C8.69-101.56-1.32-19.24-6.15-38.84-12.42-61-12.42a122%2C122%2C0%2C0%2C0-45.4%2C9V74.33c40.6-18.17%2C70.25-8.69%2C101.56%2C1.32S189.14%2C96%2C232%2C79.09ZM128%2C96a32%2C32%2C0%2C1%2C0%2C32%2C32A32%2C32%2C0%2C0%2C0%2C128%2C96Zm0%2C48a16%2C16%2C0%2C1%2C1%2C16-16A16%2C16%2C0%2C0%2C1%2C128%2C144ZM56%2C96v48a8%2C8%2C0%2C0%2C1-16%2C0V96a8%2C8%2C0%2C1%2C1%2C16%2C0Zm144%2C64V112a8%2C8%2C0%2C1%2C1%2C16%2C0v48a8%2C8%2C0%2C1%2C1-16%2C0Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-houseLine::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M240%2C208H224V136l2.34%2C2.34A8%2C8%2C0%2C0%2C0%2C237.66%2C127L139.31%2C28.68a16%2C16%2C0%2C0%2C0-22.62%2C0L18.34%2C127a8%2C8%2C0%2C0%2C0%2C11.32%2C11.31L32%2C136v72H16a8%2C8%2C0%2C0%2C0%2C0%2C16H240a8%2C8%2C0%2C0%2C0%2C0-16ZM48%2C120l80-80%2C80%2C80v88H160V152a8%2C8%2C0%2C0%2C0-8-8H104a8%2C8%2C0%2C0%2C0-8%2C8v56H48Zm96%2C88H112V160h32Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-treasureChest::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M184%2C40H72A56.06%2C56.06%2C0%2C0%2C0%2C16%2C96v96a16%2C16%2C0%2C0%2C0%2C16%2C16H224a16%2C16%2C0%2C0%2C0%2C16-16V96A56.06%2C56.06%2C0%2C0%2C0%2C184%2C40Zm40%2C56v8H192V56.8A40.07%2C40.07%2C0%2C0%2C1%2C224%2C96Zm-88%2C40H120V104h16Zm-24%2C16h32a8%2C8%2C0%2C0%2C0%2C8-8V120h24v72H80V120h24v24A8%2C8%2C0%2C0%2C0%2C112%2C152Zm40-48V96a8%2C8%2C0%2C0%2C0-8-8H112a8%2C8%2C0%2C0%2C0-8%2C8v8H80V56h96v48ZM64%2C56.8V104H32V96A40.07%2C40.07%2C0%2C0%2C1%2C64%2C56.8ZM32%2C120H64v72H32Zm192%2C72H192V120h32v72Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-firstAid::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C88H168V40a16%2C16%2C0%2C0%2C0-16-16H104A16%2C16%2C0%2C0%2C0%2C88%2C40V88H40a16%2C16%2C0%2C0%2C0-16%2C16v48a16%2C16%2C0%2C0%2C0%2C16%2C16H88v48a16%2C16%2C0%2C0%2C0%2C16%2C16h48a16%2C16%2C0%2C0%2C0%2C16-16V168h48a16%2C16%2C0%2C0%2C0%2C16-16V104A16%2C16%2C0%2C0%2C0%2C216%2C88Zm0%2C64H160a8%2C8%2C0%2C0%2C0-8%2C8v56H104V160a8%2C8%2C0%2C0%2C0-8-8H40V104H96a8%2C8%2C0%2C0%2C0%2C8-8V40h48V96a8%2C8%2C0%2C0%2C0%2C8%2C8h56Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-syringe::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M237.66%2C66.34l-48-48a8%2C8%2C0%2C0%2C0-11.32%2C11.32L196.69%2C48%2C168%2C76.69%2C133.66%2C42.34a8%2C8%2C0%2C0%2C0-11.32%2C11.32L128.69%2C60l-84%2C84A15.86%2C15.86%2C0%2C0%2C0%2C40%2C155.31v49.38L18.34%2C226.34a8%2C8%2C0%2C0%2C0%2C11.32%2C11.32L51.31%2C216h49.38A15.86%2C15.86%2C0%2C0%2C0%2C112%2C211.31l84-84%2C6.34%2C6.35a8%2C8%2C0%2C0%2C0%2C11.32-11.32L179.31%2C88%2C208%2C59.31l18.34%2C18.35a8%2C8%2C0%2C0%2C0%2C11.32-11.32ZM100.69%2C200H56V155.31l18-18%2C20.34%2C20.35a8%2C8%2C0%2C0%2C0%2C11.32-11.32L85.31%2C126%2C98%2C113.31l20.34%2C20.35a8%2C8%2C0%2C0%2C0%2C11.32-11.32L109.31%2C102%2C140%2C71.31%2C184.69%2C116Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-militaryMedal::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M207%2C40H49A17%2C17%2C0%2C0%2C0%2C32%2C57v49.21a17%2C17%2C0%2C0%2C0%2C10%2C15.47l62.6%2C28.45a48%2C48%2C0%2C1%2C0%2C46.88%2C0L214%2C121.68a17%2C17%2C0%2C0%2C0%2C10-15.47V57A17%2C17%2C0%2C0%2C0%2C207%2C40ZM160%2C56v72.67l-32%2C14.54L96%2C128.67V56ZM48%2C106.21V57a1%2C1%2C0%2C0%2C1%2C1-1H80v65.39L48.59%2C107.12A1%2C1%2C0%2C0%2C1%2C48%2C106.21ZM128%2C224a32%2C32%2C0%2C1%2C1%2C32-32A32%2C32%2C0%2C0%2C1%2C128%2C224Zm80-117.79a1%2C1%2C0%2C0%2C1-.59.91L176%2C121.39V56h31a1%2C1%2C0%2C0%2C1%2C1%2C1Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-userCirclePlus::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M168%2C56a8%2C8%2C0%2C0%2C1%2C8-8h16V32a8%2C8%2C0%2C0%2C1%2C16%2C0V48h16a8%2C8%2C0%2C0%2C1%2C0%2C16H208V80a8%2C8%2C0%2C0%2C1-16%2C0V64H176A8%2C8%2C0%2C0%2C1%2C168%2C56Zm62.56%2C54.68a103.92%2C103.92%2C0%2C1%2C1-85.24-85.24%2C8%2C8%2C0%2C0%2C1-2.64%2C15.78A88.07%2C88.07%2C0%2C0%2C0%2C40%2C128a87.62%2C87.62%2C0%2C0%2C0%2C22.24%2C58.41A79.66%2C79.66%2C0%2C0%2C1%2C98.3%2C157.66a48%2C48%2C0%2C1%2C1%2C59.4%2C0%2C79.66%2C79.66%2C0%2C0%2C1%2C36.06%2C28.75A87.62%2C87.62%2C0%2C0%2C0%2C216%2C128a88.85%2C88.85%2C0%2C0%2C0-1.22-14.68%2C8%2C8%2C0%2C1%2C1%2C15.78-2.64ZM128%2C152a32%2C32%2C0%2C1%2C0-32-32A32%2C32%2C0%2C0%2C0%2C128%2C152Zm0%2C64a87.57%2C87.57%2C0%2C0%2C0%2C53.92-18.5%2C64%2C64%2C0%2C0%2C0-107.84%2C0A87.57%2C87.57%2C0%2C0%2C0%2C128%2C216Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-gear::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M128%2C80a48%2C48%2C0%2C1%2C0%2C48%2C48A48.05%2C48.05%2C0%2C0%2C0%2C128%2C80Zm0%2C80a32%2C32%2C0%2C1%2C1%2C32-32A32%2C32%2C0%2C0%2C1%2C128%2C160Zm88-29.84q.06-2.16%2C0-4.32l14.92-18.64a8%2C8%2C0%2C0%2C0%2C1.48-7.06%2C107.21%2C107.21%2C0%2C0%2C0-10.88-26.25%2C8%2C8%2C0%2C0%2C0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186%2C40.54a8%2C8%2C0%2C0%2C0-3.94-6%2C107.71%2C107.71%2C0%2C0%2C0-26.25-10.87%2C8%2C8%2C0%2C0%2C0-7.06%2C1.49L130.16%2C40Q128%2C40%2C125.84%2C40L107.2%2C25.11a8%2C8%2C0%2C0%2C0-7.06-1.48A107.6%2C107.6%2C0%2C0%2C0%2C73.89%2C34.51a8%2C8%2C0%2C0%2C0-3.93%2C6L67.32%2C64.27q-1.56%2C1.49-3%2C3L40.54%2C70a8%2C8%2C0%2C0%2C0-6%2C3.94%2C107.71%2C107.71%2C0%2C0%2C0-10.87%2C26.25%2C8%2C8%2C0%2C0%2C0%2C1.49%2C7.06L40%2C125.84Q40%2C128%2C40%2C130.16L25.11%2C148.8a8%2C8%2C0%2C0%2C0-1.48%2C7.06%2C107.21%2C107.21%2C0%2C0%2C0%2C10.88%2C26.25%2C8%2C8%2C0%2C0%2C0%2C6%2C3.93l23.72%2C2.64q1.49%2C1.56%2C3%2C3L70%2C215.46a8%2C8%2C0%2C0%2C0%2C3.94%2C6%2C107.71%2C107.71%2C0%2C0%2C0%2C26.25%2C10.87%2C8%2C8%2C0%2C0%2C0%2C7.06-1.49L125.84%2C216q2.16.06%2C4.32%2C0l18.64%2C14.92a8%2C8%2C0%2C0%2C0%2C7.06%2C1.48%2C107.21%2C107.21%2C0%2C0%2C0%2C26.25-10.88%2C8%2C8%2C0%2C0%2C0%2C3.93-6l2.64-23.72q1.56-1.48%2C3-3L215.46%2C186a8%2C8%2C0%2C0%2C0%2C6-3.94%2C107.71%2C107.71%2C0%2C0%2C0%2C10.87-26.25%2C8%2C8%2C0%2C0%2C0-1.49-7.06Zm-16.1-6.5a73.93%2C73.93%2C0%2C0%2C1%2C0%2C8.68%2C8%2C8%2C0%2C0%2C0%2C1.74%2C5.48l14.19%2C17.73a91.57%2C91.57%2C0%2C0%2C1-6.23%2C15L187%2C173.11a8%2C8%2C0%2C0%2C0-5.1%2C2.64%2C74.11%2C74.11%2C0%2C0%2C1-6.14%2C6.14%2C8%2C8%2C0%2C0%2C0-2.64%2C5.1l-2.51%2C22.58a91.32%2C91.32%2C0%2C0%2C1-15%2C6.23l-17.74-14.19a8%2C8%2C0%2C0%2C0-5-1.75h-.48a73.93%2C73.93%2C0%2C0%2C1-8.68%2C0%2C8%2C8%2C0%2C0%2C0-5.48%2C1.74L100.45%2C215.8a91.57%2C91.57%2C0%2C0%2C1-15-6.23L82.89%2C187a8%2C8%2C0%2C0%2C0-2.64-5.1%2C74.11%2C74.11%2C0%2C0%2C1-6.14-6.14%2C8%2C8%2C0%2C0%2C0-5.1-2.64L46.43%2C170.6a91.32%2C91.32%2C0%2C0%2C1-6.23-15l14.19-17.74a8%2C8%2C0%2C0%2C0%2C1.74-5.48%2C73.93%2C73.93%2C0%2C0%2C1%2C0-8.68%2C8%2C8%2C0%2C0%2C0-1.74-5.48L40.2%2C100.45a91.57%2C91.57%2C0%2C0%2C1%2C6.23-15L69%2C82.89a8%2C8%2C0%2C0%2C0%2C5.1-2.64%2C74.11%2C74.11%2C0%2C0%2C1%2C6.14-6.14A8%2C8%2C0%2C0%2C0%2C82.89%2C69L85.4%2C46.43a91.32%2C91.32%2C0%2C0%2C1%2C15-6.23l17.74%2C14.19a8%2C8%2C0%2C0%2C0%2C5.48%2C1.74%2C73.93%2C73.93%2C0%2C0%2C1%2C8.68%2C0%2C8%2C8%2C0%2C0%2C0%2C5.48-1.74L155.55%2C40.2a91.57%2C91.57%2C0%2C0%2C1%2C15%2C6.23L173.11%2C69a8%2C8%2C0%2C0%2C0%2C2.64%2C5.1%2C74.11%2C74.11%2C0%2C0%2C1%2C6.14%2C6.14%2C8%2C8%2C0%2C0%2C0%2C5.1%2C2.64l22.58%2C2.51a91.32%2C91.32%2C0%2C0%2C1%2C6.23%2C15l-14.19%2C17.74A8%2C8%2C0%2C0%2C0%2C199.87%2C123.66Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.icon-magicWand::before {
+  --icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M48%2C64a8%2C8%2C0%2C0%2C1%2C8-8H72V40a8%2C8%2C0%2C0%2C1%2C16%2C0V56h16a8%2C8%2C0%2C0%2C1%2C0%2C16H88V88a8%2C8%2C0%2C0%2C1-16%2C0V72H56A8%2C8%2C0%2C0%2C1%2C48%2C64ZM184%2C192h-8v-8a8%2C8%2C0%2C0%2C0-16%2C0v8h-8a8%2C8%2C0%2C0%2C0%2C0%2C16h8v8a8%2C8%2C0%2C0%2C0%2C16%2C0v-8h8a8%2C8%2C0%2C0%2C0%2C0-16Zm56-48H224V128a8%2C8%2C0%2C0%2C0-16%2C0v16H192a8%2C8%2C0%2C0%2C0%2C0%2C16h16v16a8%2C8%2C0%2C0%2C0%2C16%2C0V160h16a8%2C8%2C0%2C0%2C0%2C0-16ZM219.31%2C80%2C80%2C219.31a16%2C16%2C0%2C0%2C1-22.62%2C0L36.68%2C198.63a16%2C16%2C0%2C0%2C1%2C0-22.63L176%2C36.69a16%2C16%2C0%2C0%2C1%2C22.63%2C0l20.68%2C20.68A16%2C16%2C0%2C0%2C1%2C219.31%2C80Zm-54.63%2C32L144%2C91.31l-96%2C96L68.68%2C208ZM208%2C68.69%2C187.31%2C48l-32%2C32L176%2C100.69Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Rules and navigation */
+
 .reference-tables-collapsible > summary {
   font-size: 1.5em;
   font-weight: bold;
@@ -1094,50 +362,21 @@ svg[xmlns] {
   font-size: 1.1em;
 }
 
-/* ======================
-   22. RESPONSIVE / MOBILE
-   ====================== */
-
 @media (max-width: 768px) {
-  /* Reduce side padding so content fills the screen */
-  .main {
+.main {
     padding: 1rem;
   }
 
-  /* Horizontally scroll wide tables instead of overflowing */
-  table {
+table {
     display: block;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Weapon profiles table: shrink to fit the screen instead of scrolling */
-  table.weapon-profiles-table {
-    display: table;
-    width: 100%;
-    font-size: 0.7rem;
-  }
-
-  table.weapon-profiles-table th,
-  table.weapon-profiles-table td {
-    padding: 4px 3px;
-    word-break: break-word; /* allows long trait names to wrap */
-  }
-
-  /* Prevent iOS auto-zoom on number inputs */
-  .territory-count-input {
-    font-size: 16px;
-  }
-
-  /* Allow bottom-bar links to wrap on very narrow phones */
-  .bottom-bar {
+.bottom-bar {
     flex-wrap: wrap;
   }
 }
-
-/* ======================
-   24. PAGE NAVIGATION DRAWER
-   ====================== */
 
 .page-nav-toggle {
   position: fixed;
@@ -1262,9 +501,7 @@ svg[xmlns] {
   padding-left: calc(1.25rem - 4px);
 }
 
-/* Single-section view: only the section currently selected from the
-   drawer is shown; all other top-level sections are hidden. Nested
-   sub-sections inside the visible section are unaffected. */
+/* Show the selected section and its navigation path. */
 .page-nav-section {
   display: none;
 }
@@ -1273,7 +510,6 @@ svg[xmlns] {
   display: block;
 }
 
-/* The top-level header of the visible section is a plain title, not a toggle */
 .page-nav-section > summary {
   cursor: default;
 }
@@ -1282,7 +518,6 @@ svg[xmlns] {
   display: none;
 }
 
-/* Holding page shown until a section is chosen */
 .nav-holding {
   text-align: center;
   opacity: 0.6;
@@ -1293,14 +528,10 @@ svg[xmlns] {
   display: none;
 }
 
-/* Link-only children (data-nav-link-only): hidden while their parent is the
-   view, because the parent links to them; shown when selected. */
 .page-nav-section details[data-nav-link-only]:not(.nav-path) {
   display: none;
 }
 
-/* Views: everything beside the selected view's path is hidden (.nav-off, set
-   by pageNav.js), and the selected view's heading is a static title. */
 .nav-off {
   display: none !important;
 }
@@ -1321,7 +552,6 @@ svg[xmlns] {
   display: none;
 }
 
-/* Drawer: group rows and drill-down */
 .page-nav-group-toggle {
   display: flex;
   align-items: center;
@@ -1395,7 +625,6 @@ svg[xmlns] {
   transform: rotate(90deg);
 }
 
-/* Indent each drill-down level (group > item > child > grandchild) */
 .page-nav-group ul ul a {
   padding-left: 2.25rem;
   font-weight: normal;
@@ -1431,4 +660,3 @@ svg[xmlns] {
     height: 44px;
   }
 }
-

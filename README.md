@@ -90,6 +90,17 @@ bundle exec jekyll serve --livereload
 
 The site will be available at `http://localhost:4000//`.
 
+### Icons in Markdown
+
+Use the name from `Icons` in `icons.js`, preserving capitalization:
+
+```html
+<span class="icon icon-magicWand" aria-hidden="true"></span>
+```
+
+The icon inherits the surrounding text color. If an icon is added or changed
+in `icons.js`, update its CSS mask in `assets/css/style.css` as well.
+
 ### Project structure
 
 ```
@@ -102,7 +113,7 @@ _includes/rules-entry.html  One collapsible block; used by rules-skills/-subtype
 _data/                   YAML source data (weapon profiles, armour saves, weapon traits, etc.)
 _rules/                  Markdown source for the Rule Summary; folders = hierarchy
 assets/
-  css/style.css          Master stylesheet (24 numbered sections)
+  css/style.css          Shared styles and Markdown icon masks
   js/                    All JavaScript modules (engine/UI pairs + shared)
 data/                    Build output: compiled JSON from _data/
 tools/                   Tool HTML pages (one per feature)

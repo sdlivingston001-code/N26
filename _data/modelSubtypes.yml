@@ -103,7 +103,7 @@ model_subtypes:
         name: Prospect
         description: |
           <p>When a Prospect is taken Out of Action, friendly models only need to make Nerve checks if they themselves are also Prospects, though they do have to take Nerve checks if other models are taken Out of Action near them.</p>
-          <p>If, during the Post-cycle Sequence, a Prospect should reach at least 13 XP, they are promoted to become a Ganger. Instead of rolling to determine an Advancement, they replace the Prospect Subtype with the Ganger Subtype and gain the Specialist Subtype (this means they then immediately select a specialisation and gain the associated skill), keeping all of their existing Subtypes and increasing their Credit Cost by +15 credits. This does not cause them to change their Fighter entry &mdash; if a Van Saar Subtek becomes promoted to a Ganger they remain a Van Saar Subtek, they do not become a Van Saar Tek.</p>
+          <p>If, during the Post-cycle Sequence, a Prospect should reach at least 13 XP, they are promoted to become a Ganger. Instead of rolling to determine an Advancement, they replace the Prospect Subtype with the Ganger Subtype and gain the Specialist Subtype (this means they then immediately select a specialisation and gain the associated skill), keeping all of their existing Subtypes and increasing their Credit Cost by +15 credits. This does not cause them to change their Fighter entry → if a Van Saar Subtek becomes promoted to a Ganger they remain a Van Saar Subtek, they do not become a Van Saar Tek.</p>
 
       Specialist:
         name: Specialist
@@ -128,7 +128,7 @@ model_subtypes:
       Wyrd:
         name: Wyrd
         description: |
-          <p>A Wyrd may use Wyrd Powers (see <b>Action Resolution &rarr; Wyrd Powers</b>). Wyrds treat Wyrd Powers as a Secondary Skill Set.</p>
+          <p>A Wyrd may use Wyrd Powers (see <b>Action Resolution → Wyrd Powers</b>). Wyrds treat Wyrd Powers as a Secondary Skill Set.</p>
 
   Vehicle:
     name: Vehicle Subtypes
@@ -158,14 +158,14 @@ model_subtypes:
       Tracked:
         name: Tracked
         description: |
-          <p>A Vehicle with the Tracked Locomotion Subtype is designed to keep going over all terrain &mdash; though they struggle to reach high speeds. A Tracked Vehicle suffers no penalty for moving over difficult terrain.</p>
+          <p>A Vehicle with the Tracked Locomotion Subtype is designed to keep going over all terrain → though they struggle to reach high speeds. A Tracked Vehicle suffers no penalty for moving over difficult terrain.</p>
 
       Transport_X:
         name: Transport (X)
         description: |
           <p>A Vehicle with the Transport (X) Subtype has an enclosed cab on the Vehicle that is designed to carry Fighters. All Transports must have at least one clearly visible access point.</p>
           <p>The number of Fighters able to fit in a Transport is determined by the value of X. This is the maximum number of Fighters that can embark upon the Vehicle. When deploying at the start of a battle, Fighters can be deployed embarked upon a Transport as long as the Vehicle is already deployed upon the battlefield; Fighters cannot start embarked upon a Vehicle that is in Reinforcements (Brutes and Mounted Fighters cannot enter a Transport).</p>
-          <p>While embarked on a Transport, Fighters are still given ready markers but in all other ways are treated as if they are not on the battlefield, so cannot be the target of any attacks or use any abilities. If any Fighters are embarked on a Vehicle when it is taken Out of Action, they must be placed Suppressed within 1" of the Vehicle before resolving any explosion (if applicable). Any Fighter that cannot be placed in this way is automatically taken Out of Action &mdash; immediately make a roll on the Lasting Injury table for them.</p>
+          <p>While embarked on a Transport, Fighters are still given ready markers but in all other ways are treated as if they are not on the battlefield, so cannot be the target of any attacks or use any abilities. If any Fighters are embarked on a Vehicle when it is taken Out of Action, they must be placed Suppressed within 1" of the Vehicle before resolving any explosion (if applicable). Any Fighter that cannot be placed in this way is automatically taken Out of Action → immediately make a roll on the Lasting Injury table for them.</p>
           <p>If a Fighter performs the Interact action while within 1" of the access point of a friendly Transport, remove them from the battlefield. They are now embarked upon the Transport.</p>
           <p>While embarked upon a Transport, the only action a Fighter may perform is the Interact action. If a Fighter performs the Interact action while embarked upon a Transport, place them on the battlefield within 1" of an access point and at least 1" away from any enemy models. This may mean that Fighters cannot disembark from a Transport, in which case they cannot perform the Interact action that activation.</p>
 

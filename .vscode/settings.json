@@ -1,5 +1,11 @@
 {
-  "yaml.schemas": {
-    "./.vscode/schemas/scenario.schema.json": "_data/scenarios/*.yml"
-  }
+    "cSpell.words": [
+        "Necromunda", "mundamanager", "necroraw", "rulesnatcher",
+        "atoz", "markdownify", "hrefs",
+        "wargear", "proc", "Combi",
+        "Subtek","Arachnirig",
+        "Munitioneer", "Knockback", "Overwatch","Catfall","Cutthroat",
+        "Backstab",
+        "Wyrd","Wyrds"
+    ]
 }
