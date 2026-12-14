@@ -20,7 +20,7 @@
 </ul>
 {% for skill in sorted %}
 {% assign skill_id = parent_id | append: "-" | append: skill.name | slugify %}
-{% include rules-entry.html id=skill_id title=skill.name body=skill.description link_only=true %}
+{% include rules-entry.html id=skill_id title=skill.name body=skill.description link_only=true search_exclude=true %}
 {% endfor %}
 {% else %}
 {% assign groups = site.data.skills.skills | group_by: "group" %}

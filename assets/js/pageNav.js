@@ -17,13 +17,15 @@
  *     next level down or collapses it again; opening one entry collapses its siblings.
  *   - Selecting an item shows its view. If it has children the drawer stays
  *     open so you can keep drilling; if it is a leaf the drawer closes.
- *   - Search matches navigation titles only. Selecting a result opens its
- *     view and closes the drawer.
+ *   - Search matches navigation titles only, excluding nodes marked
+ *     `data-nav-search-exclude`. Word-start matches appear first.
+ *     Selecting a result opens its view and closes the drawer.
  *
  * Views
  *   - A view is one nav node: its own content (including any nav children,
  *     shown as normal collapsible elements) under a static heading. Everything else
  *     on the page is hidden (`.nav-off`), and ancestor headers are hidden.
+ *   - Breadcrumbs link to the view's ancestors in the navigation tree.
  *   - Links to any nav node id (e.g. Markdown `[text](#movement)`) switch to
  *     that view. The initial view comes from the URL hash. With no (or an
  *     unknown) hash, an optional `[data-nav-holding]` element is shown
@@ -62,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const search = document.getElementById('page-nav-search');
   const results = document.getElementById('page-nav-results');
   const searchStatus = document.getElementById('page-nav-search-status');
+  const breadcrumbs = document.getElementById('page-nav-breadcrumbs');
   if (!toggle || !closeBtn || !drawer || !backdrop || !list || !search || !results || !searchStatus) return;
 
   const sections = Array.from(document.querySelectorAll('.main > details.reference-tables-collapsible'));
@@ -178,7 +181,9 @@ document.addEventListener('DOMContentLoaded', () => {
    */
   function buildNode(el, ancestors = []) {
     const title = titleOf(el);
-    searchEntries.push({ el, title, ancestors });
+    if (!el.hasAttribute('data-nav-search-exclude')) {
+      searchEntries.push({ el, title, ancestors });
+    }
     const li = document.createElement('li');
     const row = document.createElement('div');
     row.className = 'page-nav-row';
@@ -252,7 +257,18 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const matches = searchEntries.filter(entry => entry.title.toLocaleLowerCase().includes(query));
+    const wordStarts = [];
+    const midWord = [];
+    searchEntries.forEach(entry => {
+      const title = entry.title.toLocaleLowerCase();
+      let index = title.indexOf(query);
+      if (index === -1) return;
+      while (index > 0 && /[\p{L}\p{N}\p{M}_]$/u.test(title.slice(0, index))) {
+        index = title.indexOf(query, index + 1);
+      }
+      (index === -1 ? midWord : wordStarts).push(entry);
+    });
+    const matches = [...wordStarts, ...midWord];
     searchStatus.textContent = matches.length
       ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
       : 'No matching rules.';
@@ -306,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
       holding.hidden = false;
       lastPath = [];
       links.forEach(a => a.classList.remove('active'));
+      if (breadcrumbs) breadcrumbs.hidden = true;
       return;
     }
     if (holding) holding.hidden = true;
@@ -340,6 +357,25 @@ document.addEventListener('DOMContentLoaded', () => {
     viewEl.classList.add('nav-view');
     lastPath = path;
 
+    if (breadcrumbs) {
+      const entries = path.filter(el => el.matches('.page-nav-section, details[data-nav-child]')).reverse();
+      const items = entries.map((entry, index) => {
+        const li = document.createElement('li');
+        if (index === entries.length - 1) {
+          li.setAttribute('aria-current', 'page');
+          li.textContent = titleOf(entry);
+        } else {
+          const link = document.createElement('a');
+          link.href = `#${entry.id}`;
+          link.textContent = titleOf(entry);
+          li.appendChild(link);
+        }
+        return li;
+      });
+      breadcrumbs.querySelector('ol').replaceChildren(...items);
+      breadcrumbs.hidden = false;
+    }
+
     if (deepTarget) {
       for (let el = deepTarget; el && el !== viewEl; el = el.parentElement) {
         if (el.tagName === 'DETAILS') el.open = true;
@@ -348,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     links.forEach((a, id) => a.classList.toggle('active', id === viewEl.id));
     if (scroll) {
-      (deepTarget || viewEl).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (deepTarget || breadcrumbs || viewEl).scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 

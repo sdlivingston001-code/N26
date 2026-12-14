@@ -39,7 +39,12 @@ Skills, model subtypes, and weapon traits are stored in `_data/` and rendered
 by their respective `_includes/rules-*.html` templates. The rules page renders
 content at build time; `assets/js/pageNav.js` builds its drawer from the
 resulting HTML. The drawer starts at the top level each time it opens.
+The selected rule's breadcrumbs link to its parent rules.
 Its search matches navigation entry titles, not rule text or internal anchors.
+Matches at the start of a word appear first, with navigation order preserved
+within each match type. Individual Skills (A-Z) entries are omitted from
+search in favor of their grouped equivalents, but remain navigable and linkable.
+Mark other navigation entries with `data-nav-search-exclude` to omit them.
 While open, it keeps keyboard focus inside; Escape closes it.
 
 Statuses and conditions are listed in order in `_data/statuses.yml` and

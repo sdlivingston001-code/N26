@@ -62,6 +62,69 @@ test('opens direct and cross-linked rules and supports browser history', async (
   expect(errors).toEqual([]);
 });
 
+test('shows linked breadcrumbs for the selected rule and updates them with history', async ({ page }) => {
+  await page.goto(rulesPage);
+  const breadcrumbs = page.getByRole('navigation', { name: 'Breadcrumb', includeHidden: true });
+  await expect(breadcrumbs).toBeHidden();
+
+  await page.goto(`${rulesPage}#skills-group-agility-catfall`);
+  await expect(breadcrumbs.locator('li')).toHaveText(['Skills (Group)', 'Agility', 'Catfall']);
+  await expect(breadcrumbs.locator('[aria-current="page"]')).toHaveText('Catfall');
+  await expect(breadcrumbs.getByRole('link', { name: 'Skills (Group)' })).toHaveAttribute('href', '#skills-Group');
+  await expect(breadcrumbs.getByRole('link', { name: 'Agility' })).toHaveAttribute('href', '#skills-group-agility');
+  await breadcrumbs.getByRole('link', { name: 'Agility' }).click();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'skills-group-agility');
+  await expect(breadcrumbs.locator('li')).toHaveText(['Skills (Group)', 'Agility']);
+  await page.goBack();
+  await expect(breadcrumbs.locator('li')).toHaveText(['Skills (Group)', 'Agility', 'Catfall']);
+  await page.goForward();
+  await expect(breadcrumbs.locator('li')).toHaveText(['Skills (Group)', 'Agility']);
+
+  await page.goto(`${rulesPage}#movement-falling`);
+  await expect(breadcrumbs.locator('li')).toHaveText(['Falling']);
+  await expect(page.locator('#movement-falling')).toBeVisible();
+  await page.goto(`${rulesPage}#not-a-rule`);
+  await expect(breadcrumbs).toBeHidden();
+});
+
+test.describe('mobile menu positioning', () => {
+  test.use({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 600 } });
+
+  test('keeps the menu fully visible while scrolling', async ({ page }) => {
+    const toggle = page.getByRole('button', { name: 'Open section navigation' });
+    const measure = () => page.evaluate(() => {
+      const bounds = document.getElementById('page-nav-toggle').getBoundingClientRect();
+      return {
+        left: bounds.left,
+        right: bounds.right,
+        top: bounds.top,
+        bottom: bounds.bottom,
+        viewportWidth: window.visualViewport.width,
+        viewportHeight: window.visualViewport.height,
+        documentWidth: document.documentElement.scrollWidth,
+        scrollY: window.scrollY,
+      };
+    });
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 600 });
+      await page.goto(`${rulesPage}#movement`);
+      const before = await measure();
+      expect(before.documentWidth).toBeLessThanOrEqual(before.viewportWidth);
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      const after = await measure();
+      expect(after.scrollY).toBeGreaterThan(0);
+      expect(after.left).toBeGreaterThanOrEqual(0);
+      expect(after.right).toBeLessThanOrEqual(after.viewportWidth);
+      expect(after.top).toBeGreaterThanOrEqual(0);
+      expect(after.bottom).toBeLessThanOrEqual(after.viewportHeight);
+      expect(after.top).toBe(before.top);
+      await toggle.click();
+      await expect(page.locator('#page-nav-drawer')).toHaveAttribute('aria-hidden', 'false');
+      await page.getByRole('button', { name: 'Close navigation' }).click();
+    }
+  });
+});
+
 for (const reference of [
   {
     section: 'statuses',
@@ -168,7 +231,7 @@ test('preserves deployment diagram and description layout when changing options'
     await select.selectOption('SnipingRange');
     await expect(figure.locator('img')).toHaveAttribute('alt', '1 Sniping Range');
     await expect(description).toContainText('12″');
-    await expect(description).toHaveCSS('text-align', 'center');
+    await expect(description).toHaveCSS('text-align', 'start');
     await expect.poll(() => figure.locator('img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
     const layout = await figure.evaluate(element => {
       const parent = element.parentElement.getBoundingClientRect();
@@ -182,7 +245,8 @@ test('preserves deployment diagram and description layout when changing options'
       };
     });
     expect(layout.widthRatio).toBeCloseTo(0.8, 2);
-    expect(layout.leftGap).toBeCloseTo(layout.rightGap, 1);
+    expect(layout.leftGap).toBeCloseTo(0, 1);
+    expect(layout.rightGap).toBeGreaterThan(0);
     expect(layout.imageDisplay).toBe('block');
 
     await select.selectOption('FaceOff');
@@ -282,9 +346,9 @@ test('searches navigation titles and opens a selected result', async ({ page }) 
   await toggle.click();
   await search.fill('  cAtFaLl  ');
   await expect(drawer.locator('#page-nav-list')).toBeHidden();
-  await expect(results.locator('a')).toHaveCount(2);
+  await expect(results.locator('a')).toHaveCount(1);
   await expect(results.locator('a[href="#skills-group-agility-catfall"]')).toContainText('Reference / Skills (Group) / Agility');
-  await expect(results.locator('a[href="#skills-atoz-catfall"]')).toContainText('Reference / Skills (A-Z)');
+  await expect(results.locator('a[href="#skills-atoz-catfall"]')).toHaveCount(0);
   await page.evaluate(() => {
     document.addEventListener('click', event => {
       document.body.dataset.modifiedSearchClickPrevented = String(event.defaultPrevented);
@@ -317,6 +381,46 @@ test('searches navigation titles and opens a selected result', async ({ page }) 
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'movement');
   await page.goBack();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'skills-group-agility-catfall');
+
+  await toggle.click();
+  await search.fill('skills');
+  await expect(results.locator('a[href="#skills-AtoZ"]')).toBeVisible();
+  await search.fill('shoot');
+  await expect(results.locator('a[href^="#skills-atoz-"]')).toHaveCount(0);
+  await drawer.getByRole('button', { name: 'Close navigation' }).click();
+  await page.goto(`${rulesPage}#skills-atoz-catfall`);
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'skills-atoz-catfall');
+  await toggle.click();
+  await drawer.getByRole('button', { name: 'Reference' }).click();
+  await drawer.getByRole('button', { name: 'Show Skills (A-Z) sub-sections' }).click();
+  await expect(drawer.locator('a[href="#skills-atoz-catfall"]')).toBeVisible();
+});
+
+test('ranks word-start matches ahead of mid-word matches', async ({ page }) => {
+  await page.goto(rulesPage);
+  const drawer = page.locator('#page-nav-drawer');
+  const search = drawer.getByRole('searchbox', { name: 'Search rules' });
+  const results = drawer.getByRole('list', { name: 'Search results' });
+  await page.getByRole('button', { name: 'Open section navigation' }).click();
+
+  await search.fill('fall');
+  await expect(results.locator('a')).toHaveCount(2);
+  await expect(results.locator('a').first()).toHaveAttribute('href', '#falling');
+  await expect(results.locator('a').last()).toHaveAttribute('href', '#skills-group-agility-catfall');
+
+  await search.fill('actions');
+  const hrefs = await results.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+  expect(hrefs.indexOf('#movement')).toBeGreaterThanOrEqual(0);
+  expect(hrefs.indexOf('#actions')).toBeGreaterThanOrEqual(0);
+  expect(hrefs.indexOf('#interactions')).toBeGreaterThan(hrefs.indexOf('#movement'));
+  expect(hrefs.indexOf('#actions')).toBeLessThan(hrefs.indexOf('#interactions'));
+
+  await search.fill('shoot');
+  const shootingHrefs = await results.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+  expect(shootingHrefs.indexOf('#skills-group-shooting-hip-shooting')).toBeGreaterThanOrEqual(0);
+  expect(shootingHrefs.indexOf('#skills-group-shooting-sharpshooter')).toBeGreaterThanOrEqual(0);
+  expect(shootingHrefs.indexOf('#skills-group-shooting-hip-shooting'))
+    .toBeLessThan(shootingHrefs.indexOf('#skills-group-shooting-sharpshooter'));
 });
 
 test('limits search to titles and keeps keyboard focus in the drawer', async ({ page }) => {

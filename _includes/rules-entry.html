@@ -13,8 +13,9 @@
     link_only - Optional. With id, the block is hidden in its parent's view
              (the parent is expected to link to it) and shown only when it is
              the selected page.
+    search_exclude - Optional. Excludes this entry from navigation search.
 -->
-<details class="reference-tables-collapsible"{% if include.id %} id="{{ include.id }}" data-nav-child{% endif %}{% if include.link_only %} data-nav-link-only{% endif %}>
+<details class="reference-tables-collapsible"{% if include.id %} id="{{ include.id }}" data-nav-child{% endif %}{% if include.link_only %} data-nav-link-only{% endif %}{% if include.search_exclude %} data-nav-search-exclude{% endif %}>
 <summary>{{ include.title }}</summary>
 {{ include.raw }}
 {{ include.body | markdownify }}
