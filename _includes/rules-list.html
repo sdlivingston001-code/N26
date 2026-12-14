@@ -1,0 +1,10 @@
+<!-- Renders ordered reference entries as links and link-only navigation views. -->
+<ul>
+{% for entry in include.entries %}
+<li><a href="#{{ entry.id }}">{{ entry.title }}</a></li>
+{% endfor %}
+</ul>
+{% for entry in include.entries %}
+{% capture aliases %}{% for alias in entry.aliases %}<span id="{{ alias }}"></span>{% endfor %}{% endcapture %}
+{% include rules-entry.html id=entry.id title=entry.title body=entry.description raw=aliases link_only=true %}
+{% endfor %}

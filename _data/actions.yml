@@ -1,0 +1,197 @@
+# Action summaries are drawn from the Resolve pages. Tags describe the
+# action or an explicitly mentioned context; they do not establish legality.
+# Keep ids stable because they are used in public links.
+- id: actions-atoz-aimed-shot
+  name: Aimed Shot
+  type: Double
+  tags: [Ranged attack]
+  description: As Shoot, with +1 to hit (not for weapons with the Heavy trait).
+  source: shooting
+
+- id: actions-atoz-braced-shot
+  name: Braced Shot
+  type: Double
+  tags: [Ranged attack]
+  description: Shoot with a weapon that has the Heavy trait.
+  source: shooting
+
+- id: actions-atoz-charge
+  name: Charge
+  type: Double
+  tags: [Move, Close combat attack]
+  description: >-
+    Move up to Movement + D6" towards an enemy. Make a free Fight, Coup de Grace
+    or Sabotage action as appropriate. See Movement Actions for further rules.
+  source: movement
+
+- id: actions-atoz-concentrate
+  name: Concentrate
+  type: Single
+  tags: [Utility, Wyrd]
+  description: +1 modifier to the Manifesting Willpower check made this activation.
+  source: wyrd-powers
+
+- id: actions-atoz-conduct-repairs
+  name: Conduct Repairs
+  type: Double
+  tags: [Utility, "Status: Seriously Injured / Damaged"]
+  description: A Seriously Damaged vehicle rolls an extra Injury die when making its Recovery test.
+  source: actions-seriously-injured
+
+- id: actions-atoz-coup-de-grace
+  name: Coup de Grace
+  type: Single
+  tags: [Close combat attack]
+  description: >-
+    Against a Seriously Injured fighter within 1": both models roll a D6 and add
+    Strength; if tied, or the attacker is higher, the target is taken Out of Action.
+  source: interactions
+
+- id: actions-atoz-crawl
+  name: Crawl
+  type: Double
+  tags: [Move, "Status: Seriously Injured / Damaged", "Condition: Panicked Pet"]
+  description: A Seriously Injured fighter moves up to Strength".
+  source: actions-seriously-injured
+  context: actions-pets
+
+- id: actions-atoz-dash
+  name: Dash
+  type: Double
+  tags: [Move, "Condition: Panicked Pet"]
+  description: Move up to (Movement + Initiative)".
+  source: movement
+  context: actions-pets
+
+- id: actions-atoz-desperate-escape
+  name: Desperate Escape
+  type: Double
+  tags: [Utility, "Status: Seriously Injured / Damaged"]
+  description: >-
+    Goes Out of Action. Roll a D6: on a 1 or 2, also roll on the Lasting Injury
+    (D66, Fighters) or Lasting Damage (D66, Vehicles) table.
+  source: actions-seriously-injured
+
+- id: actions-atoz-engage
+  name: Engage
+  type: Single
+  tags: [Move, Close combat attack]
+  description: >-
+    Pick a target enemy model and move up to D6" towards it. Then make a free
+    Fight, Coup de Grace or Sabotage action as appropriate. See Movement Actions
+    for further rules.
+  source: movement
+
+- id: actions-atoz-fight
+  name: Fight
+  type: Double
+  tags: [Close combat attack, "Status: Engaged"]
+  description: Resolve close combat.
+  source: close-combat
+
+- id: actions-atoz-fire-all
+  name: Fire All
+  type: Double
+  tags: [Ranged attack]
+  description: >-
+    Fire all of the model's weapons, including Heavy ones, each at a target
+    declared before any rolls are made.
+  source: shooting
+
+- id: actions-atoz-group-activation
+  name: Group Activation
+  type: Single
+  tags: [Utility]
+  description: >-
+    Select any number of Active fighters within 3" and make a Leadership check
+    (stacking -1 for each additional fighter beyond the first). If passed, all
+    chosen fighters activate immediately, one after another.
+  source: interactions
+
+- id: actions-atoz-interact
+  name: Interact
+  type: Single
+  tags: [Utility]
+  description: Interact with an object or terrain feature; effects vary.
+  source: interactions
+
+- id: actions-atoz-maintain-control
+  name: Maintain Control
+  type: Free or Single
+  tags: [Utility, Wyrd]
+  description: >-
+    Willpower check. If passed, the power remains until the end of the model's
+    next activation; if failed, it ends immediately. The Single-action version
+    gives +3 to the check; the Free version is made at the start of the
+    activation with no modifier.
+  source: wyrd-powers
+
+- id: actions-atoz-manifest-wyrd-power
+  name: Manifest Wyrd Power
+  type: Varies by power
+  tags: [Wyrd]
+  description: >-
+    The activating Wyrd makes a Manifesting Willpower check; an opposing Wyrd
+    may make a Disrupting Willpower check. See Wyrd Powers for disruption and
+    Perils of the Warp rules.
+  source: wyrd-powers
+
+- id: actions-atoz-move
+  name: Move
+  type: Single
+  tags: [Move, "Condition: Panicked Pet"]
+  description: Move up to Movement".
+  source: movement
+  context: actions-pets
+
+- id: actions-atoz-reload
+  name: Reload
+  type: Single
+  tags: [Utility, "Condition: Out of Ammo"]
+  description: Reload a ranged weapon that is Out of Ammo.
+  source: shooting
+
+- id: actions-atoz-repair
+  name: Repair
+  type: Single
+  tags: [Utility]
+  description: A Seriously Damaged vehicle within 1" immediately makes a Recovery test.
+  source: interactions
+
+- id: actions-atoz-retreat
+  name: Retreat
+  type: Double
+  tags: [Move, "Status: Engaged", "Condition: Panicked Pet"]
+  description: Move up to Initiative" out of engagement.
+  source: close-combat
+  context: actions-pets
+
+- id: actions-atoz-sabotage
+  name: Sabotage
+  type: Single
+  tags: [Utility]
+  description: >-
+    Against a Seriously Damaged vehicle within 1": if the attacker passes an
+    Intelligence check, the target is taken Out of Action.
+  source: interactions
+
+- id: actions-atoz-shoot
+  name: Shoot
+  type: Single
+  tags: [Ranged attack]
+  description: Make an attack with a ranged weapon (not one with the Heavy trait).
+  source: shooting
+
+- id: actions-atoz-tend-wounds
+  name: Tend Wounds
+  type: Double
+  tags: [Utility, "Status: Seriously Injured / Damaged"]
+  description: A Seriously Injured fighter rolls an extra Injury die when making its Recovery test.
+  source: actions-seriously-injured
+
+- id: actions-atoz-treat-ally
+  name: Treat Ally
+  type: Single
+  tags: [Utility]
+  description: A Seriously Injured fighter within 1" immediately makes a Recovery test.
+  source: interactions

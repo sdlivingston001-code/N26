@@ -18,8 +18,14 @@
     <span id="page-nav-title" class="page-nav-title">{{ include.title | default: "Jump to section" }}</span>
     <button id="page-nav-close" class="page-nav-close" aria-label="Close navigation"></button>
   </div>
+  <div class="page-nav-search">
+    <label for="page-nav-search">Search rules</label>
+    <input id="page-nav-search" type="search" placeholder="Search titles" autocomplete="off">
+  </div>
   <nav aria-label="Section navigation">
     <ul id="page-nav-list" class="page-nav-list"></ul>
+    <p id="page-nav-search-status" class="page-nav-search-status" role="status" hidden></p>
+    <ul id="page-nav-results" class="page-nav-list" aria-label="Search results" hidden></ul>
   </nav>
 </div>
 

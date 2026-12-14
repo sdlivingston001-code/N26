@@ -1,0 +1,22 @@
+- id: statuses-out-of-action
+  title: Out of Action
+  description: Roll on the D66 Lasting Injury (Fighters) or Lasting Damage (Vehicles) table.
+
+- id: statuses-seriously-injured
+  aliases:
+    - statuses-seriously-damaged
+  title: Seriously Injured (Fighters) / Seriously Damaged (Vehicles)
+  description: Limited range of actions; must make a Recovery test after activating.
+
+- id: statuses-engaged
+  title: Engaged
+  description: >-
+    Base contact (Fighters) / within 1" (Vehicles) of an enemy. Limited range of actions.
+
+- id: statuses-suppressed
+  title: Suppressed
+  description: Can perform one action only; Otherwise no specific restrictions on allowed actions.
+
+- id: statuses-active
+  title: Active
+  description: Can perform two actions; Otherwise no specific restrictions on allowed actions.

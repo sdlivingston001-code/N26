@@ -1,0 +1,58 @@
+- id: conditions-injured
+  aliases:
+    - conditions-damaged
+  title: Injured (Fighters) / Damaged (Vehicles)
+  description: Gained when Wounds reach 0. Can't use skills.
+
+- id: conditions-out-of-ammo
+  title: Out of Ammo
+  description: Can't shoot the affected weapon until it is reloaded.
+
+- id: conditions-webbed
+  title: Webbed
+  description: >-
+    Can't move or be moved; -1 to hit rolls. Can break free at the end of an
+    activation by passing a Strength check.
+
+- id: conditions-insanity
+  title: Insanity
+  description: >-
+    Roll on the insanity table; pass a Willpower check at the end of an activation
+    to recover.
+
+- id: conditions-intoxicated
+  title: Intoxicated
+  description: -1 WS and BS, +1 Cool.
+
+- id: conditions-blind
+  title: Blind
+  description: Loses its ready marker, or the next one gained. Only hits on a natural 6 in close combat.
+
+- id: conditions-rad-poisoned
+  title: Rad-poisoned
+  description: -1 Toughness.
+
+- id: conditions-concussed
+  title: Concussed
+  description: -1 Initiative until the end of its next activation.
+
+- id: conditions-frenzy
+  title: Frenzy
+  description: +1 attack whilst frenzied; must charge the closest enemy if possible.
+
+- id: conditions-hatred-x
+  title: Hatred (X)
+  description: Re-roll failed to-hit rolls in close combat against X.
+
+- id: conditions-fearsome
+  title: Fearsome
+  description: >-
+    Enemies must pass a Willpower check when they engage a Fearsome model, or fight
+    at WS 6+. No check is required if the enemy is also Fearsome (only against
+    Terrifying).
+
+- id: conditions-terrifying
+  title: Terrifying
+  description: >-
+    As Fearsome, and enemies must also pass a Willpower check to charge or engage
+    this model, or lose their activation. No check if the enemy is also Terrifying.

@@ -10,18 +10,6 @@ title: Gang Deployment Options
   Images are stored under assets/images/deployment/.
 -->
 
-# Gang Deployment Options
+## Gang Deployment Options
 
-<div class="selector-wrapper" style="justify-content:center;">
-  <select id="dep-select" class="select-input"></select>
-</div>
-
-<div id="dep-display" class="mt-20"></div>
-
-<script type="module">
-  import { DeploymentOptionsUI } from '{{ "/assets/js/deploymentOptionsUI.js" | relative_url }}';
-  DeploymentOptionsUI.init(
-    "{{ '/data/deploymentOptions.json' | relative_url }}",
-    "{{ '/assets/images/deployment' | relative_url }}"
-  );
-</script>
+{% include gang-deployment.html %}

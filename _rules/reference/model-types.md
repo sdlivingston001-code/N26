@@ -1,6 +1,6 @@
 ---
-title: Model Types and Sub-Types
-order: 1
+title: Model types and sub-types
+order: 4
 ---
 
 ## Fighter

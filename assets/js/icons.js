@@ -4,17 +4,16 @@
  * Provides the global {@link Icons} object containing ~33 inline SVG constants
  * used across every tool page for buttons, result headings, and status labels.
  *
- * All icons share a common `SVG_ATTRS` string that sets `fill="currentColor"`
- * so they automatically inherit the parent element's text colour via CSS.
+ * All icons share a common `SVG_ATTRS` string and use the `.svg-icon` styles.
  *
  * Usage:
  *   element.innerHTML = `${Icons.timer} <b>Label:</b> text`;
  *
- * @global {string} SVG_ATTRS — Common xmlns/width/height/viewBox/fill attributes.
+ * @global {string} SVG_ATTRS — Common class, xmlns and viewBox attributes.
  * @global {Object.<string, string>} Icons — Map of icon-name → SVG markup.
  */
 
-export const SVG_ATTRS = 'xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor"';
+export const SVG_ATTRS = 'class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"';
 
 export const Icons = {
   list:         `<svg ${SVG_ATTRS}><path d="M24,64a8,8,0,0,1,8-8H224a8,8,0,0,1,0,16H32A8,8,0,0,1,24,64Zm200,56H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16Zm0,64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16Z"/></svg>`,

@@ -39,7 +39,14 @@ Skills, model subtypes, and weapon traits are stored in `_data/` and rendered
 by their respective `_includes/rules-*.html` templates. The rules page renders
 content at build time; `assets/js/pageNav.js` builds its drawer from the
 resulting HTML. The drawer starts at the top level each time it opens.
+Its search matches navigation entry titles, not rule text or internal anchors.
 While open, it keeps keyboard focus inside; Escape closes it.
+
+Statuses and conditions are listed in order in `_data/statuses.yml` and
+`_data/conditions.yml`. Their IDs and optional aliases preserve links to entries.
+The A-Z action reference uses `_data/actions.yml`: each entry has a stable ID,
+action type, summary, related Resolve section, and descriptive filter tags.
+Tags identify explicitly captured contexts, not all restrictions or requirements.
 
 Rule IDs are public links. A top-level section's ID comes from its file name;
 child IDs include the parent ID, such as `actions-engaged`. Markdown can link
@@ -62,7 +69,8 @@ npx playwright install chromium
 ```
 
 Run `npm test` to build and serve the site on port 49382 and check rule IDs,
-links, history, the mobile drawer, keyboard focus, and the home link.
+links, history, the mobile drawer, keyboard focus, the home link, deployment
+layout, and icon presentation.
 
 ## Project structure
 
@@ -77,5 +85,6 @@ links, history, the mobile drawer, keyboard focus, and the home link.
 
 For Markdown icons, use an `icon` and the matching `icon-*` class from
 `assets/css/style.css`. If an icon changes in `assets/js/icons.js`, update its
-CSS mask too. Liquid is evaluated inside HTML comments, so avoid writing
+CSS mask too. JavaScript-generated icons use the `.svg-icon` styles in the
+same stylesheet. Liquid is evaluated inside HTML comments, so avoid writing
 example Liquid tags in include comments.

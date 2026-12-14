@@ -1,6 +1,6 @@
 ---
 title: Weapon Traits (A-Z)
-order: 5
+order: 7
 ---
 
 {% include rules-traits.html %}

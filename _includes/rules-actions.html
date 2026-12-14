@@ -1,0 +1,31 @@
+<!-- Renders the action catalogue and its link-only navigation views. -->
+{% assign actions = site.data.actions | sort_natural: "name" %}
+{% assign tags = actions | map: "tags" | join: "|" | split: "|" | uniq | sort_natural %}
+<p>Tags describe actions or explicitly mentioned contexts, not all restrictions or requirements. Consult the linked rules for eligibility. The filter applies to this list; the navigation drawer always shows all actions.</p>
+<div class="action-filter" hidden>
+  <label>Filter actions by tag
+  <select class="select-input action-tag-filter">
+    <option value="">All actions</option>
+    {% for tag in tags %}<option value="{{ tag | escape }}">{{ tag }}</option>{% endfor %}
+  </select>
+  </label>
+</div>
+<ul class="action-list">
+{% for action in actions %}
+<li data-action-tags="{{ action.tags | join: '|' | escape }}"><a href="#{{ action.id }}">{{ action.name }}</a></li>
+{% endfor %}
+</ul>
+<p class="action-filter-empty" hidden>No actions match this tag.</p>
+{% for action in actions %}
+{% capture body %}**Type:** {{ action.type }}
+
+{{ action.description }}
+
+**Tags:** {{ action.tags | join: ", " }}
+
+[See related rules](#{{ action.source }}){% if action.context %}
+
+[See Panicked Pets](#{{ action.context }}){% endif %}{% endcapture %}
+{% include rules-entry.html id=action.id title=action.name body=body link_only=true %}
+{% endfor %}
+<script type="module" src="{{ '/assets/js/actionFilter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

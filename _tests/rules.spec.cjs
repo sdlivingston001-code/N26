@@ -62,6 +62,90 @@ test('opens direct and cross-linked rules and supports browser history', async (
   expect(errors).toEqual([]);
 });
 
+for (const reference of [
+  {
+    section: 'statuses',
+    names: ['Active', 'Suppressed', 'Engaged', 'Seriously Injured (Fighters) / Seriously Damaged (Vehicles)', 'Out of Action (OOA)'],
+    entry: 'statuses-seriously-injured',
+    entryName: 'Seriously Injured (Fighters) / Seriously Damaged (Vehicles)',
+    alias: 'statuses-seriously-damaged',
+    description: 'Limited actions; must make a Recovery test after activating.',
+  },
+  {
+    section: 'conditions',
+    names: ['Injured (Fighters) / Damaged (Vehicles)', 'Out of Ammo', 'Webbed', 'Insanity', 'Intoxicated', 'Blind', 'Rad-poisoned', 'Concussed', 'Frenzy', 'Hatred (X)', 'Fearsome', 'Terrifying'],
+    entry: 'conditions-injured',
+    entryName: 'Injured (Fighters) / Damaged (Vehicles)',
+    alias: 'conditions-damaged',
+    description: 'Gained when Wounds reach 0. Can’t use skills.',
+  },
+]) {
+  test(`${reference.section} keeps its ordered list and opens entries and legacy aliases`, async ({ page }) => {
+    await page.goto(`${rulesPage}#${reference.section}`);
+    const section = page.locator(`#${reference.section}`);
+    await expect(section.locator(':scope > ul > li > a')).toHaveText(reference.names);
+    await expect(section.locator(':scope > table')).toHaveCount(0);
+    await expect(page.locator(`#${reference.entry}`)).toBeHidden();
+
+    await section.getByRole('link', { name: reference.entryName, exact: true }).click();
+    await expect(page.locator('.nav-view')).toHaveAttribute('id', reference.entry);
+    await expect(page.locator(`#${reference.entry}`)).toContainText(reference.description);
+    await page.goBack();
+    await expect(page.locator('.nav-view')).toHaveAttribute('id', reference.section);
+
+    await page.goto(`${rulesPage}#${reference.alias}`);
+    await expect(page.locator('.nav-view')).toHaveAttribute('id', reference.entry);
+    await expect(page.locator(`#${reference.entry}`)).toContainText(reference.description);
+
+    const drawer = page.locator('#page-nav-drawer');
+    await page.getByRole('button', { name: 'Open section navigation' }).click();
+    await drawer.getByRole('button', { name: 'Reference' }).click();
+    await drawer.getByRole('button', { name: `Show ${reference.section === 'statuses' ? 'Statuses' : 'Conditions'} sub-sections` }).click();
+    await expect(drawer.locator(`a[href="#${reference.entry}"]`)).toBeVisible();
+  });
+}
+
+test('filters the action reference and navigates to action and related rules', async ({ page }) => {
+  await page.goto(`${rulesPage}#actions-atoz`);
+  const list = page.locator('.action-list');
+  const filter = page.getByLabel('Filter actions by tag');
+  const visibleActions = list.locator('li:visible a');
+  await expect(visibleActions).toHaveText([
+    'Aimed Shot', 'Braced Shot', 'Charge', 'Concentrate', 'Conduct Repairs',
+    'Coup de Grace', 'Crawl', 'Dash', 'Desperate Escape', 'Engage', 'Fight',
+    'Fire All', 'Group Activation', 'Interact', 'Maintain Control',
+    'Manifest Wyrd Power', 'Move', 'Reload', 'Repair', 'Retreat', 'Sabotage',
+    'Shoot', 'Tend Wounds', 'Treat Ally',
+  ]);
+  await filter.selectOption('Move');
+  await expect(visibleActions).toHaveText(['Charge', 'Crawl', 'Dash', 'Engage', 'Move', 'Retreat']);
+  await filter.selectOption('Status: Engaged');
+  await expect(visibleActions).toHaveText(['Fight', 'Retreat']);
+  await filter.selectOption('Condition: Out of Ammo');
+  await expect(visibleActions).toHaveText(['Reload']);
+  await filter.selectOption('Context: Panicked Pet');
+  await expect(visibleActions).toHaveText(['Crawl', 'Dash', 'Move', 'Retreat']);
+  await visibleActions.getByText('Crawl', { exact: true }).click();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-atoz-crawl');
+  await expect(page.locator('#actions-atoz-crawl')).toContainText('Double');
+  await page.getByRole('link', { name: 'See Panicked Pets' }).click();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-pets');
+  await page.goBack();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-atoz-crawl');
+  await page.goBack();
+  await expect(visibleActions).toHaveText(['Crawl', 'Dash', 'Move', 'Retreat']);
+  await filter.selectOption('');
+  await expect(visibleActions).toHaveCount(24);
+
+  await page.getByRole('button', { name: 'Open section navigation' }).click();
+  const drawer = page.locator('#page-nav-drawer');
+  await drawer.getByRole('button', { name: 'Reference' }).click();
+  await drawer.getByRole('link', { name: 'Actions (A-Z)', exact: true }).click();
+  await drawer.getByRole('link', { name: 'Shoot', exact: true }).click();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-atoz-shoot');
+  await expect(drawer).toHaveAttribute('aria-hidden', 'true');
+});
+
 test('shows an accessible home link without JavaScript errors', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error));
@@ -73,8 +157,75 @@ test('shows an accessible home link without JavaScript errors', async ({ page })
   expect(errors).toEqual([]);
 });
 
+test('preserves deployment diagram and description layout when changing options', async ({ page }) => {
+  await page.goto('/N26/gang-deployment.html');
+  const select = page.locator('#dep-select');
+  const figure = page.locator('.deployment-figure');
+  const description = page.locator('.deployment-description');
+
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await select.selectOption('SnipingRange');
+    await expect(figure.locator('img')).toHaveAttribute('alt', '1 Sniping Range');
+    await expect(description).toContainText('12″');
+    await expect(description).toHaveCSS('text-align', 'center');
+    await expect.poll(() => figure.locator('img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+    const layout = await figure.evaluate(element => {
+      const parent = element.parentElement.getBoundingClientRect();
+      const bounds = element.getBoundingClientRect();
+      const image = element.querySelector('img');
+      return {
+        widthRatio: bounds.width / parent.width,
+        leftGap: bounds.left - parent.left,
+        rightGap: parent.right - bounds.right,
+        imageDisplay: getComputedStyle(image).display,
+      };
+    });
+    expect(layout.widthRatio).toBeCloseTo(0.8, 2);
+    expect(layout.leftGap).toBeCloseTo(layout.rightGap, 1);
+    expect(layout.imageDisplay).toBe('block');
+
+    await select.selectOption('FaceOff');
+    await expect(figure.locator('img')).toHaveAttribute('alt', '2 Face Off');
+    await expect(description).toContainText('9″');
+    await select.selectOption('');
+    await expect(figure).toHaveCount(0);
+    await expect(description).toHaveCount(0);
+  }
+});
+
+test('preserves icon dictionary cards and inherited SVG sizing and color', async ({ page }) => {
+  await page.goto('/N26/tools/icons.html');
+  const card = page.locator('.icon-card').first();
+  const icon = card.locator('svg');
+  await expect(card).toBeVisible();
+  await expect(card).toHaveCSS('text-align', 'center');
+  await expect(card).toHaveCSS('align-items', 'center');
+  await expect(card.locator('code')).toHaveText('Icons.list');
+  const appearance = await icon.evaluate(element => {
+    const style = getComputedStyle(element);
+    return {
+      width: style.width,
+      height: style.height,
+      fontSize: style.fontSize,
+      fill: style.fill,
+      color: style.color,
+    };
+  });
+  expect(appearance.width).toBe(appearance.fontSize);
+  expect(appearance.height).toBe(appearance.fontSize);
+  expect(appearance.fill).toBe(appearance.color);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+
+  test('shows the complete action list without a nonfunctional filter', async ({ page }) => {
+    await page.goto(rulesPage);
+    await page.locator('#actions-atoz > summary').click();
+    await expect(page.locator('.action-list li:visible')).toHaveCount(24);
+    await expect(page.getByLabel('Filter actions by tag')).toBeHidden();
+  });
 
   test('keeps the home link visible and usable', async ({ page }) => {
     await page.goto('/N26/gang-deployment.html');
@@ -119,6 +270,116 @@ test('resets the drawer after selecting a rule and handles repeated selection', 
   await drawer.getByRole('link', { name: 'Catfall', exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'skills-group-agility-catfall');
   expect(await page.evaluate(() => history.length)).toBe(historyLength);
+});
+
+test('searches navigation titles and opens a selected result', async ({ page }) => {
+  await page.goto(rulesPage);
+  const drawer = page.locator('#page-nav-drawer');
+  const toggle = page.getByRole('button', { name: 'Open section navigation' });
+  const search = drawer.getByRole('searchbox', { name: 'Search rules' });
+  const results = drawer.getByRole('list', { name: 'Search results' });
+
+  await toggle.click();
+  await search.fill('  cAtFaLl  ');
+  await expect(drawer.locator('#page-nav-list')).toBeHidden();
+  await expect(results.locator('a')).toHaveCount(2);
+  await expect(results.locator('a[href="#skills-group-agility-catfall"]')).toContainText('Reference / Skills (Group) / Agility');
+  await expect(results.locator('a[href="#skills-atoz-catfall"]')).toContainText('Reference / Skills (A-Z)');
+  await page.evaluate(() => {
+    document.addEventListener('click', event => {
+      document.body.dataset.modifiedSearchClickPrevented = String(event.defaultPrevented);
+      event.preventDefault();
+    }, { once: true });
+  });
+  await results.locator('a[href="#skills-group-agility-catfall"]').click({
+    modifiers: [process.platform === 'darwin' ? 'Meta' : 'Control'],
+  });
+  await expect(page.locator('body')).toHaveAttribute('data-modified-search-click-prevented', 'false');
+  await expect(drawer).toHaveAttribute('aria-hidden', 'false');
+  await results.locator('a[href="#skills-group-agility-catfall"]').click();
+  await expect(page).toHaveURL(/#skills-group-agility-catfall$/);
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'skills-group-agility-catfall');
+  await expect(drawer).toHaveAttribute('aria-hidden', 'true');
+  await expect(toggle).toBeFocused();
+
+  const historyLength = await page.evaluate(() => history.length);
+  await toggle.click();
+  await search.fill('catfall');
+  await results.locator('a[href="#skills-group-agility-catfall"]').click();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'skills-group-agility-catfall');
+  expect(await page.evaluate(() => history.length)).toBe(historyLength);
+
+  await toggle.click();
+  await expect(search).toHaveValue('');
+  await expect(drawer.getByRole('button', { name: 'Reference' })).toBeVisible();
+  await search.fill('movement actions');
+  await results.locator('a[href="#movement"]').click();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'movement');
+  await page.goBack();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'skills-group-agility-catfall');
+});
+
+test('limits search to titles and keeps keyboard focus in the drawer', async ({ page }) => {
+  await page.goto(rulesPage);
+  const drawer = page.locator('#page-nav-drawer');
+  const search = drawer.getByRole('searchbox', { name: 'Search rules' });
+  const close = drawer.getByRole('button', { name: 'Close navigation' });
+  await page.getByRole('button', { name: 'Open section navigation' }).click();
+  await search.fill('movement-actions-charge');
+  await expect(drawer.getByRole('status')).toHaveText('No matching rules.');
+  await search.fill('Perils of the Warp');
+  await expect(drawer.getByRole('status')).toHaveText('No matching rules.');
+  await search.focus();
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(search).toBeFocused();
+  await search.fill('');
+  await expect(drawer.getByRole('button', { name: 'Reference' })).toBeVisible();
+  await expect(drawer.getByRole('status')).toBeHidden();
+});
+
+test('toggles expanded drawer sections when their labels are clicked', async ({ page }) => {
+  await page.goto(rulesPage);
+  const drawer = page.locator('#page-nav-drawer');
+  await page.getByRole('button', { name: 'Open section navigation' }).click();
+  await drawer.getByRole('button', { name: 'Reference' }).click();
+
+  const conditions = drawer.getByRole('link', { name: 'Conditions', exact: true });
+  const conditionsExpand = drawer.getByRole('button', { name: 'Show Conditions sub-sections' });
+  const injured = drawer.locator('a[href="#conditions-injured"]');
+  await conditions.click();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'conditions');
+  await expect(conditionsExpand).toHaveAttribute('aria-expanded', 'true');
+  await expect(injured).toBeVisible();
+  const historyLength = await page.evaluate(() => history.length);
+  await conditions.click();
+  await expect(conditionsExpand).toHaveAttribute('aria-expanded', 'false');
+  await expect(injured).toBeHidden();
+  await expect(drawer).toHaveAttribute('aria-hidden', 'false');
+  expect(await page.evaluate(() => history.length)).toBe(historyLength);
+
+  await conditionsExpand.click();
+  await conditions.click();
+  await expect(injured).toBeHidden();
+
+  const skills = drawer.getByRole('link', { name: 'Skills (Group)', exact: true });
+  await skills.click();
+  const agility = drawer.getByRole('link', { name: 'Agility', exact: true });
+  const agilityExpand = drawer.getByRole('button', { name: 'Show Agility sub-sections' });
+  await agility.click();
+  await expect(agilityExpand).toHaveAttribute('aria-expanded', 'true');
+  await agility.click();
+  await expect(agilityExpand).toHaveAttribute('aria-expanded', 'false');
+  await agility.click();
+  await skills.click();
+  await expect(agility).toBeHidden();
+  await skills.click();
+  await expect(agilityExpand).toHaveAttribute('aria-expanded', 'false');
+  await expect(drawer.getByRole('link', { name: 'Catfall', exact: true })).toBeHidden();
+  await conditions.click();
+  await expect(conditionsExpand).toHaveAttribute('aria-expanded', 'true');
+  await expect(agility).toBeHidden();
 });
 
 test('does not intercept modified drawer-link clicks', async ({ page }) => {

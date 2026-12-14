@@ -67,10 +67,10 @@ export const DeploymentOptionsUI = {
     if (!option) return;
 
     container.innerHTML = `
-      <figure style="width:80%;margin:0 auto;text-align:center;background-color:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:16px;box-sizing:border-box;">
-        <img src="${this.imageBasePath}/${option.image}" alt="${option.name}" style="width:100%;height:auto;display:block;">
+      <figure class="deployment-figure">
+        <img src="${this.imageBasePath}/${option.image}" alt="${option.name}">
       </figure>
-      <div style="width:80%;margin:15px auto 0;text-align:center;">${option.description}</div>
+      <div class="deployment-description">${option.description}</div>
     `;
   },
 };

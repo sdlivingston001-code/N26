@@ -1,6 +1,6 @@
 ---
 title: Skills (Group)
-order: 4
+order: 5
 ---
 
 {% include rules-skills.html %}

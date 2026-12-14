@@ -1,6 +1,6 @@
 ---
 title: Skills (A-Z)
-order: 4.1
+order: 6
 ---
 
 {% include rules-skills.html mode="az" %}
