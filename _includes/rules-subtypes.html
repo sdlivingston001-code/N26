@@ -20,10 +20,16 @@
 {% assign subtype_group_id = parent_id | append: "-" | append: subtype_group.name | slugify %}
 {% capture subtype_blocks %}
 {{ subtype_group.description | markdownify }}
+<ul>
+{% for entry in subtype_group.subtypes %}
+{% assign subtype = entry[1] %}
+<li><a href="#{{ subtype_group_id | append: "-" | append: subtype.name | slugify }}">{{ subtype.name }}</a></li>
+{% endfor %}
+</ul>
 {% for entry in subtype_group.subtypes %}
 {% assign subtype = entry[1] %}
 {% assign subtype_id = subtype_group_id | append: "-" | append: subtype.name | slugify %}
-{% include rules-entry.html id=subtype_id title=subtype.name body=subtype.description %}
+{% include rules-entry.html id=subtype_id title=subtype.name body=subtype.description link_only=true %}
 {% endfor %}
 {% endcapture %}
 {% include rules-entry.html id=subtype_group_id title=subtype_group.name raw=subtype_blocks link_only=true %}

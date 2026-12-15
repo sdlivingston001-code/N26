@@ -1,0 +1,37 @@
+{% assign tag_entry = include.entry %}
+{% assign reference_entries = site.data.conditions | concat: site.data.statuses %}
+{% assign related_ids = "" | split: "" %}
+{% for tag in tag_entry.tags %}
+{% assign tag_rule = site.data.tags[tag] %}
+{% if tag_rule %}
+{% unless related_ids contains tag_rule %}
+{% assign related_ids = related_ids | push: tag_rule %}
+{% endunless %}
+{% endif %}
+{% endfor %}
+{% capture body %}{{ tag_entry.description }}
+
+{% if related_ids.size > 0 %}
+<ul>
+{% for rule_id in related_ids %}
+{% assign rule_title = nil %}
+{% for doc in site.rules %}
+{% assign doc_id = doc.relative_path | remove_first: "_rules/resolve/" | remove_first: "_rules/reference/" | remove: ".md" | replace: "/", "-" %}
+{% if doc_id == rule_id %}
+{% assign rule_title = doc.title %}
+{% break %}
+{% endif %}
+{% endfor %}
+{% unless rule_title %}
+{% assign reference_entry = reference_entries | where: "id", rule_id | first %}
+{% assign rule_title = reference_entry.title %}
+{% endunless %}
+{% if rule_title %}
+<li><a href="#{{ rule_id | escape }}">{{ rule_title | escape }}</a></li>
+{% else %}
+<li>Unknown rule: {{ rule_id | escape }}</li>
+{% endif %}
+{% endfor %}
+</ul>
+{% endif %}{% endcapture %}
+{% include rules-entry.html id=include.id title=tag_entry.name body=body link_only=true nav_suffix=include.nav_suffix heading_suffix=include.heading_suffix search_exclude=include.search_exclude %}

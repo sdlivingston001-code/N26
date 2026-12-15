@@ -1,10 +1,26 @@
 <!--
-  rules-traits.html — Renders _data/weaponTraits.yml as one plain collapsible
-  per trait. (The same data is also served as JSON for the Shooting tool.)
+  rules-traits.html — Renders _data/weaponTraits.yml as links and link-only
+  navigation entries. (The same data is also served as JSON for the Shooting tool.)
 -->
+{% assign tags = "" | split: "" %}
+{% for entry in site.data.weaponTraits.weapon_traits %}
+{% assign trait = entry[1] %}
+{% assign tags = tags | concat: trait.tags %}
+{% endfor %}
+{% assign tags = tags | uniq | sort_natural %}
+{% include rules-tag-filter.html tags=tags label="weapon traits" %}
+<ul data-tag-list>
 {% for entry in site.data.weaponTraits.weapon_traits %}
 {% assign trait = entry[1] %}
 {% assign trait_slug = entry[0] | slugify %}
 {% assign trait_id = "weapon_traits-" | append: trait_slug %}
-{% include rules-entry.html id=trait_id title=trait.name body=trait.description %}
+<li data-tags="{{ trait.tags | join: '|' | escape }}"><a href="#{{ trait_id }}">{{ trait.name }}</a></li>
+{% endfor %}
+</ul>
+<p data-tag-filter-empty hidden>No weapon traits match this tag.</p>
+{% for entry in site.data.weaponTraits.weapon_traits %}
+{% assign trait = entry[1] %}
+{% assign trait_slug = entry[0] | slugify %}
+{% assign trait_id = "weapon_traits-" | append: trait_slug %}
+{% include rules-tag-entry.html entry=trait id=trait_id %}
 {% endfor %}

@@ -15,6 +15,6 @@ Vehicles and their crew are inseparable and when the rules refer to Vehicles, th
 
 When a Vehicle is removed from the Gang Roster, all weapons and wargear it is equipped with are deleted instead of going into the gang's Stash.
 
-All Vehicles have the [Juggernaut](#skills-atoz-juggernaut) skill.
+All Vehicles have the [Juggernaut](#skills-juggernaut) skill.
 
 {% include rules-subtypes.html %}

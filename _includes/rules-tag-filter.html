@@ -1,0 +1,8 @@
+<div class="tag-filter" hidden>
+  <label>Filter {{ include.label }} by tag
+  <select class="select-input" data-tag-filter>
+    <option value="">All {{ include.label }}</option>
+    {% for tag in include.tags %}<option value="{{ tag | escape }}">{{ tag }}</option>{% endfor %}
+  </select>
+  </label>
+</div>

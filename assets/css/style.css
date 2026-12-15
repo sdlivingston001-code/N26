@@ -143,7 +143,7 @@ ol li, ul li {
   max-width: 100%;
 }
 
-.action-filter select {
+.tag-filter select {
   display: block;
   margin-top: 0.25rem;
 }
@@ -409,8 +409,23 @@ svg[xmlns] {
   padding: 0;
 }
 
-.page-nav-breadcrumbs li + li::before {
+.page-nav-breadcrumbs li + li:not([aria-current])::before {
   content: " / ";
+}
+
+.page-nav-breadcrumbs li[aria-current] {
+  display: block;
+}
+
+.page-nav-breadcrumbs h1 {
+  display: block;
+  margin: 0;
+  font-size: 1.5em;
+}
+
+.page-nav-breadcrumbs:not([hidden]) ~ .page-nav-section.nav-view > summary,
+.page-nav-breadcrumbs:not([hidden]) ~ .page-nav-section .nav-view > summary {
+  display: none;
 }
 
 .reference-tables-collapsible > summary {

@@ -1,6 +1,6 @@
 ---
 title: Resolve Hits
-order: 8
+order: 70
 ---
 
 1. **Make a wound roll (D6)**

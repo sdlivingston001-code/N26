@@ -1,6 +1,6 @@
 ---
 title: Recovery Tests
-order: 10
+order: 90
 ---
 
 A Seriously Injured/Damaged model makes a Recovery test (rolling Injury dice) after activating.

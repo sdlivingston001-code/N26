@@ -13,6 +13,7 @@
     group      - Top level only: the entry from _data/rulesGroups.yml.
                  Marks the sections as navigation roots under that group.
     id_prefix  - Prefix for element ids ("" at the top level).
+    child_links - Render these sections as links in their parent's view.
 
   Ids: a top-level section's id is its file name, a child's id is the parent
   id + "-" + its file name (e.g. actions-engaged). Front matter needed: title
@@ -28,6 +29,13 @@
 {% endif %}
 {% endfor %}
 {% assign found = found | sort: "order" %}
+{% if include.child_links and found.size > 0 %}
+<ul>
+{% for node in found %}
+<li><a href="#{{ include.id_prefix | append: node.slug }}">{{ node.title }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}
 {% for node in found %}
 {% assign node_id = include.id_prefix | append: node.slug %}
 {% assign child_prefix = node.relative_path | remove: ".md" | append: "/" %}
@@ -35,10 +43,10 @@
 {% if include.group %}
 <details class="reference-tables-collapsible" id="{{ node_id }}" data-nav-group="{{ include.group.id }}" data-nav-group-title="{{ include.group.title }}">
 {% else %}
-<details class="reference-tables-collapsible" id="{{ node_id }}" data-nav-child>
+<details class="reference-tables-collapsible" id="{{ node_id }}" data-nav-child{% if include.child_links %} data-nav-link-only{% endif %}>
 {% endif %}
 <summary>{{ node.title }}</summary>
 {{ node.content }}
-{% include rules-tree.html prefix=child_prefix id_prefix=child_id_prefix %}
+{% include rules-tree.html prefix=child_prefix id_prefix=child_id_prefix child_links=node.child_links %}
 </details>
 {% endfor %}

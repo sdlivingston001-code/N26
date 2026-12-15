@@ -1,6 +1,6 @@
 ---
 title: Wyrd Powers
-order: 9
+order: 100
 ---
 
 Models with the **Wyrd** subtype can Manifest and Disrupt psychic powers.

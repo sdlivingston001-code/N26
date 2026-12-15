@@ -1,7 +1,9 @@
 ---
-title: Shooting
-order: 6
+title: Ranged Attack
+order: 60
 ---
+
+<span id="shooting"></span>
 
 ## Shooting Actions
 

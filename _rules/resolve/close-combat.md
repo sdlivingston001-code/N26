@@ -1,6 +1,6 @@
 ---
 title: Close Combat
-order: 7
+order: 50
 ---
 
 ## Engaged Actions

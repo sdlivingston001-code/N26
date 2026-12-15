@@ -1,0 +1,37 @@
+# All reference filter tags must be declared here.
+# Use null for a filter-only tag; otherwise give its related rule ID.
+Ammunition: null
+Deployment: null
+Equipment: null
+Experience: null
+Hit rolls: null
+Post-cycle: null
+Terrain: null
+Vehicles: null
+Weapon profiles: null
+Wounds: null
+Move: movement
+Close combat: close-combat
+Ranged attack (not heavy): ranged-attack
+Ranged attack (heavy): ranged-attack
+Ranged attack (vehicle): ranged-attack
+Ranged attack: ranged-attack
+Interactions: interactions
+Wyrd: wyrd-powers
+"Status: Engaged": actions-engaged
+"Status: Seriously Injured / Damaged": actions-seriously-injured
+"Condition: Out of Ammo": conditions-out-of-ammo
+"Condition: Panicked Pet": actions-pets
+Falling: movement-falling
+"Status: Suppressed": statuses-suppressed
+"Condition: Fearsome": conditions-fearsome
+"Condition: Frenzy": conditions-frenzy
+"Condition: Concussed": conditions-concussed
+"Condition: Insanity": conditions-insanity
+"Condition: Blind": conditions-blind
+"Condition: Rad-poisoned": conditions-rad-poisoned
+"Condition: Webbed": conditions-webbed
+Saving throws: resolve-hits
+Resolve hits: resolve-hits
+Bottle checks: turn-structure
+Weapon traits: weapon-traits

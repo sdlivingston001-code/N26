@@ -4,23 +4,28 @@
   skills-group-agility) in the navigation drawer. A group page contains one
   navigation entry per skill (e.g. skills-group-agility-catfall). The group blocks
   are link-only: hidden in the parent's view and shown only when selected.
-  Ids are built from the enclosing section's id (the page slug, or the
-  optional parent_id parameter).
+  Grouped ids are built from the enclosing section's id (the page slug, or
+  the optional parent_id parameter).
 
   With mode="az" the groups are skipped: one alphabetical list of links, one
-  per skill, each opening that skill's own entry (e.g. skills-atoz-catfall).
+  per skill, each opening that skill's own entry (e.g. skills-catfall).
+  Its id prefix defaults to "skills" and can be overridden with parent_id.
 -->
 {% assign parent_id = include.parent_id | default: page.slug %}
 {% if include.mode == "az" %}
+{% assign parent_id = include.parent_id | default: "skills" %}
 {% assign sorted = site.data.skills.skills | sort_natural: "name" %}
-<ul>
+{% assign tags = sorted | map: "tags" | join: "|" | split: "|" | uniq | sort_natural %}
+{% include rules-tag-filter.html tags=tags label="skills" %}
+<ul data-tag-list>
 {% for skill in sorted %}
-<li><a href="#{{ parent_id | append: "-" | append: skill.name | slugify }}">{{ skill.name }}</a></li>
+<li data-tags="{{ skill.tags | join: '|' | escape }}"><a href="#{{ parent_id | append: "-" | append: skill.name | slugify }}">{{ skill.name }}</a> ({{ skill.group | escape }})</li>
 {% endfor %}
 </ul>
+<p data-tag-filter-empty hidden>No skills match this tag.</p>
 {% for skill in sorted %}
 {% assign skill_id = parent_id | append: "-" | append: skill.name | slugify %}
-{% include rules-entry.html id=skill_id title=skill.name body=skill.description link_only=true search_exclude=true %}
+{% include rules-tag-entry.html entry=skill id=skill_id search_exclude=true nav_suffix=skill.group %}
 {% endfor %}
 {% else %}
 {% assign groups = site.data.skills.skills | group_by: "group" %}
@@ -32,9 +37,14 @@
 {% for group in groups %}
 {% assign group_id = parent_id | append: "-" | append: group.name | slugify %}
 {% capture skill_blocks %}
+<ul>
+{% for skill in group.items %}
+<li><a href="#{{ group_id | append: "-" | append: skill.name | slugify }}">{{ skill.name }}</a></li>
+{% endfor %}
+</ul>
 {% for skill in group.items %}
 {% assign skill_id = group_id | append: "-" | append: skill.name | slugify %}
-{% include rules-entry.html id=skill_id title=skill.name body=skill.description %}
+{% include rules-tag-entry.html entry=skill id=skill_id %}
 {% endfor %}
 {% endcapture %}
 {% include rules-entry.html id=group_id title=group.name raw=skill_blocks link_only=true %}

@@ -1,6 +1,7 @@
 ---
-title: Movement Actions
-order: 4
+title: Movement
+order: 30
+child_links: true
 ---
 
 <span id="movement-actions-move">**Move (Single):**</span> Move up to **Movement"**.

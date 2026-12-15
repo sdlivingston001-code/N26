@@ -14,9 +14,11 @@
              (the parent is expected to link to it) and shown only when it is
              the selected page.
     search_exclude - Optional. Excludes this entry from navigation search.
+    nav_suffix - Optional. Adds a parenthesized label to drawer links.
+    heading_suffix - Optional. Adds a parenthesized label to the page heading.
 -->
-<details class="reference-tables-collapsible"{% if include.id %} id="{{ include.id }}" data-nav-child{% endif %}{% if include.link_only %} data-nav-link-only{% endif %}{% if include.search_exclude %} data-nav-search-exclude{% endif %}>
-<summary>{{ include.title }}</summary>
+<details class="reference-tables-collapsible"{% if include.id %} id="{{ include.id }}" data-nav-child{% endif %}{% if include.link_only %} data-nav-link-only{% endif %}{% if include.search_exclude %} data-nav-search-exclude{% endif %}{% if include.nav_suffix %} data-nav-suffix="{{ include.nav_suffix | escape }}"{% endif %}>
+<summary>{% if include.heading_suffix %}<span data-nav-title>{{ include.title }}</span> ({{ include.heading_suffix | escape }}){% else %}{{ include.title }}{% endif %}</summary>
 {{ include.raw }}
 {{ include.body | markdownify }}
 </details>

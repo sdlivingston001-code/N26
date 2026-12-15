@@ -1,6 +1,6 @@
 ---
 title: Nerve Checks
-order: 11
+order: 80
 ---
 
 If a friendly model (not a pet) goes Out of Action within 3", pass a **Cool** check or become **Suppressed**.

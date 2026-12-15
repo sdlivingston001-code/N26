@@ -1,31 +1,44 @@
 <!-- Renders the action catalogue and its link-only navigation views. -->
 {% assign actions = site.data.actions | sort_natural: "name" %}
 {% assign tags = actions | map: "tags" | join: "|" | split: "|" | uniq | sort_natural %}
-<p>Tags describe actions or explicitly mentioned contexts, not all restrictions or requirements. Consult the linked rules for eligibility. The filter applies to this list; the navigation drawer always shows all actions.</p>
-<div class="action-filter" hidden>
-  <label>Filter actions by tag
-  <select class="select-input action-tag-filter">
-    <option value="">All actions</option>
-    {% for tag in tags %}<option value="{{ tag | escape }}">{{ tag }}</option>{% endfor %}
-  </select>
-  </label>
-</div>
-<ul class="action-list">
-{% for action in actions %}
-<li data-action-tags="{{ action.tags | join: '|' | escape }}"><a href="#{{ action.id }}">{{ action.name }}</a></li>
+{% if include.mode == "group" %}
+<p>Tags describe actions or explicitly mentioned contexts, not all restrictions or requirements. Consult the linked rules for eligibility.</p>
+<ul>
+{% for tag in tags %}
+{% assign group_id = page.slug | append: "-" | append: tag | slugify %}
+<li><a href="#{{ group_id }}">{{ tag }}</a></li>
 {% endfor %}
 </ul>
-<p class="action-filter-empty" hidden>No actions match this tag.</p>
+{% for tag in tags %}
+{% assign group_id = page.slug | append: "-" | append: tag | slugify %}
+{% capture group_blocks %}
+<ul>
 {% for action in actions %}
-{% capture body %}**Type:** {{ action.type }}
-
-{{ action.description }}
-
-**Tags:** {{ action.tags | join: ", " }}
-
-[See related rules](#{{ action.source }}){% if action.context %}
-
-[See Panicked Pets](#{{ action.context }}){% endif %}{% endcapture %}
-{% include rules-entry.html id=action.id title=action.name body=body link_only=true %}
+{% if action.tags contains tag %}
+{% assign action_id = group_id | append: "-" | append: action.name | slugify %}
+<li><a href="#{{ action_id }}">{{ action.name }}</a> ({{ action.type | escape }})</li>
+{% endif %}
 {% endfor %}
-<script type="module" src="{{ '/assets/js/actionFilter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</ul>
+{% for action in actions %}
+{% if action.tags contains tag %}
+{% assign action_id = group_id | append: "-" | append: action.name | slugify %}
+{% include rules-tag-entry.html entry=action id=action_id search_exclude=true nav_suffix=action.type heading_suffix=action.type %}
+{% endif %}
+{% endfor %}
+{% endcapture %}
+{% include rules-entry.html id=group_id title=tag raw=group_blocks link_only=true %}
+{% endfor %}
+{% else %}
+<p>Tags describe actions or explicitly mentioned contexts, not all restrictions or requirements. Consult the linked rules for eligibility. The filter applies to this list; the navigation drawer always shows all actions.</p>
+{% include rules-tag-filter.html tags=tags label="actions" %}
+<ul class="action-list" data-tag-list>
+{% for action in actions %}
+<li data-tags="{{ action.tags | join: '|' | escape }}"><a href="#{{ action.id }}">{{ action.name }}</a> ({{ action.type | escape }})</li>
+{% endfor %}
+</ul>
+<p data-tag-filter-empty hidden>No actions match this tag.</p>
+{% for action in actions %}
+{% include rules-tag-entry.html entry=action id=action.id nav_suffix=action.type heading_suffix=action.type %}
+{% endfor %}
+{% endif %}

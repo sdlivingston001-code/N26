@@ -34,27 +34,45 @@ _rules/<group>/<section>/<child>.md
 Groups and their order are defined in `_data/rulesGroups.yml`; each group ID
 matches a folder under `_rules/`. Add a file with `title` and `order` in its
 front matter to create a section. Child folders can be nested further.
+Set `child_links: true` in a section's front matter to list its children as
+links instead of collapsible entries.
 
 Skills, model subtypes, and weapon traits are stored in `_data/` and rendered
-by their respective `_includes/rules-*.html` templates. The rules page renders
+as linked entries by their respective `_includes/rules-*.html` templates. The rules page renders
 content at build time; `assets/js/pageNav.js` builds its drawer from the
 resulting HTML. The drawer starts at the top level each time it opens.
-The selected rule's breadcrumbs link to its parent rules.
+The selected rule's breadcrumbs begin with its group name, which links to the
+rules summary, followed by its parent rules. The current rule is the heading
+on the next line.
 Its search matches navigation entry titles, not rule text or internal anchors.
+Action types and skill groups shown in drawer labels are not part of the title search.
 Matches at the start of a word appear first, with navigation order preserved
 within each match type. Individual Skills (A-Z) entries are omitted from
 search in favor of their grouped equivalents, but remain navigable and linkable.
 Mark other navigation entries with `data-nav-search-exclude` to omit them.
 While open, it keeps keyboard focus inside; Escape closes it.
 
-Statuses and conditions are listed in order in `_data/statuses.yml` and
-`_data/conditions.yml`. Their IDs and optional aliases preserve links to entries.
-The A-Z action reference uses `_data/actions.yml`: each entry has a stable ID,
-action type, summary, related Resolve section, and descriptive filter tags.
-Tags identify explicitly captured contexts, not all restrictions or requirements.
+Statuses and conditions are stored in `_data/statuses.yml` and
+`_data/conditions.yml`. Statuses retain their data order; conditions are listed
+alphabetically. Their IDs and optional aliases preserve links to entries.
+The action references use `_data/actions.yml`: each entry has a stable ID,
+action type, summary, and descriptive filter tags. Actions (Group) lists every
+tag and includes each action in all of its groups. Grouped action entries are
+excluded from search to avoid duplicate results; their A-Z entries remain searchable.
+Skills and weapon traits also have descriptive tags in `_data/skills.yml` and
+`_data/weaponTraits.yml`. Their A-Z lists can be filtered by tag; Skills (Group)
+continues to use skill sets. Declare every tag used by these references in
+`_data/tags.yml`, with a related-rule ID or `null` for filter-only tags.
+Destinations can be rule files, conditions, or statuses. Tests check
+declarations and destinations. Each entry links to each distinct mapped rule
+once, and action headings include the action type. Tags do not capture all
+restrictions or requirements. Filters affect the current list, not the
+navigation drawer, and require JavaScript.
 
 Rule IDs are public links. A top-level section's ID comes from its file name;
-child IDs include the parent ID, such as `actions-engaged`. Markdown can link
+file-based child IDs include the parent ID, such as `actions-engaged`.
+Individual A-Z entries use `actions-` or `skills-` followed by their name.
+Markdown can link
 to them with a fragment such as `#actions-engaged`. When renaming a file,
 heading, or data entry, preserve its old ID as a unique anchor within the
 corresponding rule.

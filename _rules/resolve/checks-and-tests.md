@@ -1,6 +1,6 @@
 ---
 title: Checks and Tests
-order: 2
+order: 10
 ---
 
 | Type | Roll | Pass with |

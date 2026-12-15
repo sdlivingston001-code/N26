@@ -23,9 +23,10 @@
  *
  * Views
  *   - A view is one nav node: its own content (including any nav children,
- *     shown as normal collapsible elements) under a static heading. Everything else
+ *     shown as normal collapsible elements). Everything else
  *     on the page is hidden (`.nav-off`), and ancestor headers are hidden.
- *   - Breadcrumbs link to the view's ancestors in the navigation tree.
+ *   - Breadcrumbs link to the holding page using the group title, and to the
+ *     view's ancestors; the current entry serves as the view's heading.
  *   - Links to any nav node id (e.g. Markdown `[text](#movement)`) switch to
  *     that view. The initial view comes from the URL hash. With no (or an
  *     unknown) hash, an optional `[data-nav-holding]` element is shown
@@ -40,10 +41,16 @@
 
 /**
  * @param {Element} details - A <details> element.
- * @returns {string} Text of its own <summary>.
+ * @returns {string} Navigation title without an optional heading suffix.
  */
 function titleOf(details) {
-  return details.querySelector(':scope > summary').textContent.trim();
+  const summary = details.querySelector(':scope > summary');
+  return (summary.querySelector(':scope > [data-nav-title]') || summary).textContent.trim();
+}
+
+function drawerTitleOf(details) {
+  const suffix = details.getAttribute('data-nav-suffix');
+  return suffix ? `${titleOf(details)} (${suffix})` : titleOf(details);
 }
 
 /**
@@ -150,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function makeLink(el) {
     const a = document.createElement('a');
     a.href = `#${el.id}`;
-    a.textContent = titleOf(el);
+    a.textContent = drawerTitleOf(el);
     a.addEventListener('click', (e) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (window.location.hash === a.hash) showView(el.id);
@@ -272,11 +279,11 @@ document.addEventListener('DOMContentLoaded', () => {
     searchStatus.textContent = matches.length
       ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
       : 'No matching rules.';
-    matches.forEach(({ el, title, ancestors }) => {
+    matches.forEach(({ el, ancestors }) => {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = `#${el.id}`;
-      link.textContent = title;
+      link.textContent = drawerTitleOf(el);
       if (ancestors.length) {
         const context = document.createElement('span');
         context.className = 'page-nav-result-context';
@@ -359,11 +366,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (breadcrumbs) {
       const entries = path.filter(el => el.matches('.page-nav-section, details[data-nav-child]')).reverse();
+      const root = document.createElement('li');
+      const rootLink = document.createElement('a');
+      rootLink.href = '#';
+      rootLink.textContent = active.dataset.navGroupTitle || 'Rules Summary';
+      root.appendChild(rootLink);
       const items = entries.map((entry, index) => {
         const li = document.createElement('li');
         if (index === entries.length - 1) {
           li.setAttribute('aria-current', 'page');
-          li.textContent = titleOf(entry);
+          const heading = document.createElement('h1');
+          heading.textContent = entry.querySelector(':scope > summary').textContent.trim();
+          li.appendChild(heading);
         } else {
           const link = document.createElement('a');
           link.href = `#${entry.id}`;
@@ -372,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return li;
       });
-      breadcrumbs.querySelector('ol').replaceChildren(...items);
+      breadcrumbs.querySelector('ol').replaceChildren(root, ...items);
       breadcrumbs.hidden = false;
     }
 
