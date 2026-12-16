@@ -20,7 +20,7 @@
 skills:
   - name: Catfall
     group: Agility
-    tags: [Falling, "Status: Suppressed"]
+    tags: [Falling]
     description: |
       <p>Falling or jumping from a ledge counts as one level less on the Falling table. Can also avoid being Suppressed by a fall by passing an Agility test.</p>
 
@@ -44,7 +44,7 @@ skills:
 
   - name: Spring up
     group: Agility
-    tags: ["Status: Suppressed"]
+    tags: [Suppressed]
     description: |
       <p>When activated, pass an Agility test to remove the Suppressed condition.</p>
 
@@ -104,7 +104,7 @@ skills:
 
   - name: Fearsome
     group: Brawn
-    tags: ["Condition: Fearsome"]
+    tags: [Fearsome]
     description: |
       <p>Gains the Fearsome condition.</p>
 
@@ -116,7 +116,7 @@ skills:
 
   - name: Nerves of Steel
     group: Brawn
-    tags: [Ranged attack, "Status: Suppressed"]
+    tags: [Ranged attack, Suppressed]
     description: |
       <p>When hit by a ranged attack, make a Cool check to ignore the Suppressed condition.</p>
 
@@ -128,7 +128,7 @@ skills:
 
   - name: Berserker
     group: Combat
-    tags: ["Condition: Frenzy"]
+    tags: [Frenzy]
     description: |
       <p>Subject to the Frenzy condition.</p>
 
@@ -152,7 +152,7 @@ skills:
 
   - name: Rain of Blows
     group: Combat
-    tags: [Close combat, "Status: Engaged"]
+    tags: [Close combat, Engaged]
     description: |
       <p>If still Engaged after performing its first Fight action, gains an extra, free Fight action.</p>
 
@@ -188,13 +188,13 @@ skills:
 
   - name: Lie Low
     group: Cunning
-    tags: [Ranged attack, "Status: Suppressed"]
+    tags: [Ranged attack, Suppressed]
     description: |
       <p>Cannot be targeted for ranged attacks while Suppressed, unless the attacker is within the weapon's short range.</p>
 
   - name: Overwatch
     group: Cunning
-    tags: [Ranged attack, "Status: Suppressed", "Status: Seriously Injured / Damaged"]
+    tags: [Ranged attack, Suppressed, Seriously Injured, Seriously Damaged]
     description: |
       <p>If Active with a ready marker, this model can interrupt a visible enemy that declares an action. This fighters ready marker is lost to make an immediate Shoot action at the interrupting enemy. If the interrupted enemy becomes Suppressed or Seriously Injured/Damaged, their activation immediately ends without making their remaining action(s).</p>
 
@@ -206,7 +206,7 @@ skills:
 
   - name: Fast Reload
     group: Savant
-    tags: [Ranged attack, "Condition: Out of Ammo"]
+    tags: [Ranged attack, Out of Ammo]
     description: |
       <p>Reloads ALL weapons when making a Reload action.</p>
 
@@ -230,13 +230,13 @@ skills:
 
   - name: Munitioneer
     group: Savant
-    tags: [Ranged attack, "Condition: Out of Ammo"]
+    tags: [Ranged attack, Out of Ammo]
     description: |
       <p>When Active or Suppressed, can perform a Distribute Ammo action (Single): all friendly fighters within 6" make an Intelligence check; if passed, they immediately make a free Reload action, even if it isn't their activation, without removing or requiring a ready marker.</p>
 
   - name: Hit and Run
     group: Inherent
-    tags: [Close combat, "Status: Engaged", Move]
+    tags: [Close combat, Engaged, Move]
     description: |
       <p>After making a Fight action, may always Consolidate even if still Engaged. Must end at least 1" from any enemy.</p>
 
@@ -248,6 +248,6 @@ skills:
       
   - name: Juggernaut
     group: Inherent
-    tags: [Ranged attack, "Status: Suppressed", Wounds]
+    tags: [Ranged attack, Suppressed, Wounds]
     description: |
       <p>When hit by a ranged attack, is only Suppressed if it loses a wound or an Injury die is rolled for it.</p>

@@ -56,3 +56,8 @@
   description: >-
     As Fearsome, and enemies must also pass a Willpower check to charge or engage
     this model, or lose their activation. No check if the enemy is also Terrifying.
+
+- id: conditions-panicked
+  title: Panicked
+  description: >-
+    A Panicked Pet has restricted actions depending on their [status](#action-hierarchy-panicked-pets).

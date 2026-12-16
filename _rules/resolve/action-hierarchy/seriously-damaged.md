@@ -1,9 +1,9 @@
 ---
-title: Seriously Injured
-order: 3
+title: Seriously Damaged
+order: 3.1
 ---
 
-A Seriously Injured (Fighter) or Seriously Damaged (Vehicle) model's actions are limited to:
+A Seriously Damaged (Vehicle) model's actions are limited to:
 
 - **Crawl** (Double, Fighters) — move up to Strength".
 <!-- - **Freewheel** (Double, Vehicles) — move up to D6". -->

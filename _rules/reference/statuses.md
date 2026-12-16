@@ -9,4 +9,4 @@ If a model also has a condition this can impact on the standard list of allowed 
 
 {% include rules-list.html entries=site.data.statuses %}
 
-See also [Conditions](#conditions), [Actions](#actions).
+See also [Conditions](#conditions), [Action Hierarchy](#action-hierarchy).

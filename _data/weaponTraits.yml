@@ -19,7 +19,7 @@ weapon_traits:
 
   Ammo:
     name: Ammo
-    tags: [Ranged attack, "Condition: Out of Ammo"]
+    tags: [Ranged attack, Out of Ammo]
     description: |
       <p><b>Ammo (X+):</b> After an attack with this weapon is resolved, roll 1D6; <u>if the result is below X</u> the weapon runs <b>Out of Ammo</b> and cannot be used again until a <b>Reload</b> action is performed. If this weapon also has the <b>Rapid Fire (X)</b> trait, this check is not made separately - instead the weapon is considered to have rolled <u>one additional ammo symbol</u> when resolving its Firepower dice.</p>
 
@@ -43,7 +43,7 @@ weapon_traits:
 
   Backstab:
     name: Backstab
-    tags: [Close combat, "Status: Engaged"]
+    tags: [Close combat, Engaged]
     description: |
       <p><b>Backstab:</b> +1 Strength if the target is Engaged with more than one model.</p>
 
@@ -73,13 +73,13 @@ weapon_traits:
 
   Concussive:
     name: Concussive
-    tags: ["Condition: Concussed"]
+    tags: [Concussed]
     description: |
       <p><b>Concussive (X+):</b> A wound roll of X or more means the target suffers -1 Initiative until the end of its next activation.</p>
 
   Cursed:
     name: Cursed
-    tags: ["Condition: Insanity"]
+    tags: [Insanity]
     description: |
       <p><b>Cursed:</b> Upon being hit, the target must pass a Willpower check or suffer the Insanity condition.</p>
 
@@ -97,7 +97,7 @@ weapon_traits:
 
   Flash:
     name: Flash
-    tags: ["Condition: Blind", Close combat]
+    tags: [Blind, Close combat]
     description: |
       <p><b>Flash:</b> If hit, the target makes an Initiative check; if failed, it gains the Blind condition - losing its ready marker, or not gaining one next round. Until it next activates, it only hits in close combat on a 6+.</p>
 
@@ -152,13 +152,13 @@ weapon_traits:
 
   Limited:
     name: Limited
-    tags: ["Condition: Out of Ammo"]
+    tags: [Out of Ammo]
     description: |
       <p><b>Limited:</b> Once Out of Ammo, this weapon cannot be reloaded.</p>
 
   Melee:
     name: Melee
-    tags: [Close combat, "Status: Engaged"]
+    tags: [Close combat, Engaged]
     description: |
       <p><b>Melee:</b> Used to make attacks only while Engaged.</p>
 
@@ -183,7 +183,7 @@ weapon_traits:
 
   Rad_Phage:
     name: Rad-Phage
-    tags: ["Condition: Rad-poisoned"]
+    tags: [Rad-poisoned]
     description: |
       <p><b>Rad-Phage:</b> An unsaved wound inflicts the Rad-poisoned condition (-1 Toughness).</p>
 
@@ -195,19 +195,19 @@ weapon_traits:
 
   Rapid_Fire:
     name: Rapid Fire
-    tags: [Ranged attack, "Condition: Out of Ammo"]
+    tags: [Ranged attack, Out of Ammo]
     description: |
       <p><b>Rapid Fire (X):</b> The firer may roll up to X firepower dice when shooting, resolving a number of hits equal to the bullet-hole symbols rolled. Rolling an ammo symbol causes Out of Ammo after hits are resolved; rolling more than one ammo symbol (or one ammo symbol plus a failed Ammo (X) roll) jams the weapon until it is repaired. (Combined with Light: single shot only in combat, no firepower dice used. Combined with Template: only the closest enemy is hit multiple times.)</p>
 
   Reckless:
     name: Reckless
-    tags: [Ranged attack, Close combat, "Status: Engaged"]
+    tags: [Ranged attack, Close combat, Engaged]
     description: |
       <p><b>Reckless:</b> Hard to aim - may hit another model. When shooting, before rolling to hit, randomly allocate the target between all friendly and enemy models within 6" of the intended target, in range and line of sight. In melee, attacks are instead randomly allocated between all models Engaged with the attacker.</p>
 
   Reliable:
     name: Reliable
-    tags: [Ranged attack, "Condition: Out of Ammo"]
+    tags: [Ranged attack, Out of Ammo]
     description: |
       <p><b>Reliable:</b> Ignores the first Out of Ammo result rolled on firepower dice each round.</p>
 
@@ -219,7 +219,7 @@ weapon_traits:
 
   Scarce:
     name: Scarce
-    tags: ["Condition: Out of Ammo"]
+    tags: [Out of Ammo]
     description: |
       <p><b>Scarce (X+):</b> Reloading is not automatic - roll X or more on a D6 to successfully reload.</p>
 
@@ -249,7 +249,7 @@ weapon_traits:
 
   Smoke:
     name: Smoke
-    tags: [Ranged attack, "Status: Suppressed", Terrain]
+    tags: [Ranged attack, Suppressed, Terrain]
     description: |
       <p><b>Smoke:</b> Can target any point on the battlefield and blocks line of sight; does not Suppress if it hits a model. Roll a D6" during the Reinforcements step each End phase; the smoke persists for another round on a 5+.</p>
 
@@ -285,6 +285,6 @@ weapon_traits:
 
   Web:
     name: Web
-    tags: ["Condition: Webbed", Saving throws]
+    tags: [Webbed, Saving throws]
     description: |
       <p><b>Web:</b> No armour saves are allowed, only invulnerable saves. A model that is wounded becomes Webbed (see Conditions).</p>

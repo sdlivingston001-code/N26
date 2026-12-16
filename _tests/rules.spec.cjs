@@ -42,7 +42,7 @@ test('declares all reference tags and resolves registered rule destinations', as
       expect(entry.tags.length, `${label}: ${entry.name} must have at least one tag`).toBeGreaterThan(0);
       for (const tag of entry.tags) {
         expect(typeof tag, `${label}: ${entry.name} has a non-string tag`).toBe('string');
-        expect(Object.hasOwn(registry, tag), `${label}: ${entry.name} uses undeclared tag "${tag}"`).toBe(true);
+        expect.soft(Object.hasOwn(registry, tag), `${label}: ${entry.name} uses undeclared tag "${tag}"`).toBe(true);
       }
     }
   }
@@ -82,7 +82,7 @@ test('links a tag to the vehicle subtype group', async ({ page }) => {
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'model-types-vehicle-subtypes');
 });
 
-test('preserves existing rule anchors and reports broken links or duplicate IDs', async ({ page }) => {
+test('preserves baseline rule anchors and reports broken links or duplicate IDs', async ({ page }) => {
   await page.goto(rulesPage);
   const result = await page.evaluate(() => {
     const elements = [...document.querySelectorAll('.main > details[id], .main > details [id]')];
@@ -102,12 +102,11 @@ test('preserves existing rule anchors and reports broken links or duplicate IDs'
     };
   });
 
-  expect(legacyIds.filter(id => !result.ids.includes(id))).toEqual([]);
-  expect(result.ids.filter(id => !legacyIds.includes(id)), 'Run npm run update-rule-ids for new anchors').toEqual([]);
-  expect(result.missingNavIds).toBe(0);
-  expect(result.duplicateNavIds).toEqual([]);
-
-  expect(result.duplicates).toEqual([]);
+  expect.soft(legacyIds.filter(id => !result.ids.includes(id))).toEqual([]);
+  expect.soft(result.ids.filter(id => !legacyIds.includes(id)), 'Run npm run update-rule-ids for new anchors').toEqual([]);
+  expect.soft(result.missingNavIds).toBe(0);
+  expect.soft(result.duplicateNavIds).toEqual([]);
+  expect.soft(result.duplicates).toEqual([]);
   expect(result.missingLinks).toEqual([]);
 });
 
@@ -194,8 +193,8 @@ test('opens Falling as a Movement drill-down and retains its previous link', asy
 });
 
 test('opens Ranged Attack from action rules and its previous link', async ({ page }) => {
-  await page.goto(`${rulesPage}#actions-active`);
-  const link = page.locator('#actions-active').getByRole('link', { name: 'Ranged Attack', exact: true });
+  await page.goto(`${rulesPage}#action-hierarchy-active`);
+  const link = page.locator('#action-hierarchy-active').getByRole('link', { name: 'Ranged Attack', exact: true });
   await expect(link).toHaveAttribute('href', '#ranged-attack');
   await link.click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'ranged-attack');
@@ -211,7 +210,7 @@ test('opens Ranged Attack from action rules and its previous link', async ({ pag
 
 for (const example of [
   { section: 'skills-group-agility-catfall', group: 'Reference' },
-  { section: 'actions-engaged', group: 'Resolve' },
+  { section: 'action-hierarchy-engaged', group: 'Resolve' },
 ]) {
   test(`${example.group} breadcrumb starts a fresh drill-down`, async ({ page }) => {
     await page.goto(`${rulesPage}#${example.section}`);
@@ -239,7 +238,7 @@ for (const example of [
   { root: 'skills-Group', parent: 'skills-group-agility', entry: 'skills-group-agility-catfall', name: 'Catfall', crumbs: ['Skills (Group)', 'Agility', 'Catfall'], text: 'Falling or jumping' },
   { root: 'model-types', parent: 'model-types-fighter-subtypes', entry: 'model-types-fighter-subtypes-beast', name: 'Beast', crumbs: ['Model types and sub-types', 'Fighter Subtypes', 'Beast'], text: 'may not perform' },
   { root: 'model-types', parent: 'model-types-vehicle-subtypes', entry: 'model-types-vehicle-subtypes-walker', name: 'Walker', crumbs: ['Model types and sub-types', 'Vehicle Subtypes', 'Walker'], text: 'highly manoeuvrable' },
-  { parent: 'actions', entry: 'actions-engaged', name: 'Engaged', crumbs: ['Action Hierarchy', 'Engaged'], text: 'actions are limited to' },
+  { parent: 'action-hierarchy', entry: 'action-hierarchy-engaged', name: 'Engaged', crumbs: ['Action Hierarchy', 'Engaged'], text: 'actions are limited to' },
 ]) {
   test(`${example.parent} presents its children as links with breadcrumb navigation`, async ({ page }) => {
     await page.goto(`${rulesPage}#${example.root || example.parent}`);
@@ -259,7 +258,7 @@ for (const example of [
     await expect(page.locator('.nav-view')).toHaveAttribute('id', example.entry);
     await expect(page.locator('.nav-view')).toContainText(example.text);
     const breadcrumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
-    await expect(breadcrumbs.locator('li')).toHaveText([example.parent === 'actions' ? 'Resolve' : 'Reference', ...example.crumbs]);
+    await expect(breadcrumbs.locator('li')).toHaveText([example.parent === 'action-hierarchy' ? 'Resolve' : 'Reference', ...example.crumbs]);
     await breadcrumbs.getByRole('link', { name: example.crumbs.at(-2), exact: true }).click();
     await expect(page.locator('.nav-view')).toHaveAttribute('id', example.parent);
     await page.goBack();
@@ -306,10 +305,10 @@ test.describe('mobile menu positioning', () => {
 
   test('wraps a long breadcrumb heading on a narrow screen', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 600 });
-    await page.goto(`${rulesPage}#statuses-seriously-injured`);
+    await page.goto(`${rulesPage}#conditions-injured`);
     const breadcrumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
     const heading = breadcrumbs.getByRole('heading', { level: 1 });
-    await expect(heading).toHaveText('Seriously Injured (Fighters) / Seriously Damaged (Vehicles)');
+    await expect(heading).toHaveText('Injured (Fighters) / Damaged (Vehicles)');
     const sizes = await breadcrumbs.evaluate(element => ({
       heading: parseFloat(getComputedStyle(element.querySelector('h1')).fontSize),
       link: parseFloat(getComputedStyle(element.querySelector('a')).fontSize),
@@ -324,15 +323,15 @@ test.describe('mobile menu positioning', () => {
 for (const reference of [
   {
     section: 'statuses',
-    names: ['Out of Action', 'Seriously Injured (Fighters) / Seriously Damaged (Vehicles)', 'Engaged', 'Suppressed', 'Active'],
+    names: ['Out of Action', 'Seriously Injured', 'Seriously Damaged', 'Engaged', 'Suppressed', 'Active'],
     entry: 'statuses-seriously-injured',
-    entryName: 'Seriously Injured (Fighters) / Seriously Damaged (Vehicles)',
-    alias: 'statuses-seriously-damaged',
+    entryName: 'Seriously Injured',
+    separateEntry: 'statuses-seriously-damaged',
     description: 'Limited range of actions; must make a Recovery test after activating.',
   },
   {
     section: 'conditions',
-    names: ['Blind', 'Concussed', 'Fearsome', 'Frenzy', 'Hatred (X)', 'Injured (Fighters) / Damaged (Vehicles)', 'Insanity', 'Intoxicated', 'Out of Ammo', 'Rad-poisoned', 'Terrifying', 'Webbed'],
+    names: ['Blind', 'Concussed', 'Fearsome', 'Frenzy', 'Hatred (X)', 'Injured (Fighters) / Damaged (Vehicles)', 'Insanity', 'Intoxicated', 'Out of Ammo', 'Panicked', 'Rad-poisoned', 'Terrifying', 'Webbed'],
     entry: 'conditions-injured',
     entryName: 'Injured (Fighters) / Damaged (Vehicles)',
     alias: 'conditions-damaged',
@@ -352,9 +351,15 @@ for (const reference of [
     await page.goBack();
     await expect(page.locator('.nav-view')).toHaveAttribute('id', reference.section);
 
-    await page.goto(`${rulesPage}#${reference.alias}`);
-    await expect(page.locator('.nav-view')).toHaveAttribute('id', reference.entry);
-    await expect(page.locator(`#${reference.entry}`)).toContainText(reference.description);
+    if (reference.alias) {
+      await page.goto(`${rulesPage}#${reference.alias}`);
+      await expect(page.locator('.nav-view')).toHaveAttribute('id', reference.entry);
+      await expect(page.locator(`#${reference.entry}`)).toContainText(reference.description);
+    } else {
+      await page.goto(`${rulesPage}#${reference.separateEntry}`);
+      await expect(page.locator('.nav-view')).toHaveAttribute('id', reference.separateEntry);
+      await expect(page.locator(`#${reference.separateEntry}`)).toContainText('Applies to Vehicles');
+    }
 
     const drawer = page.locator('#page-nav-drawer');
     await page.getByRole('button', { name: 'Open section navigation' }).click();
@@ -415,7 +420,7 @@ test('filters skills and traits independently and retains their navigation', asy
   await page.evaluate(() => { location.hash = '#weapon-traits'; });
   const traits = page.locator('#weapon-traits > ul');
   const traitFilter = page.getByLabel('Filter weapon traits by tag');
-  await traitFilter.selectOption('Condition: Webbed');
+  await traitFilter.selectOption('Webbed');
   await expect(traits.locator('li:visible > a')).toHaveText(['Web']);
   await traits.getByRole('link', { name: 'Web', exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'weapon_traits-web');
@@ -454,13 +459,13 @@ test('offers and applies every skill and trait tag', async ({ page }) => {
 test('uses shared tag mappings for both skill views and weapon traits', async ({ page }) => {
   await page.goto(`${rulesPage}#skills-catfall`);
   const azLinks = page.locator('#skills-catfall > ul > li > a');
-  await expect(azLinks).toHaveText(['Falling', 'Suppressed']);
+  await expect(azLinks).toHaveText(['Falling']);
   await expect(azLinks.first()).toHaveAttribute('href', '#movement-falling');
   await azLinks.first().click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'movement-falling');
 
   await page.goto(`${rulesPage}#skills-group-agility-catfall`);
-  await expect(page.locator('#skills-group-agility-catfall > ul > li > a')).toHaveText(['Falling', 'Suppressed']);
+  await expect(page.locator('#skills-group-agility-catfall > ul > li > a')).toHaveText(['Falling']);
   await page.goto(`${rulesPage}#weapon_traits-web`);
   await expect(page.locator('#weapon_traits-web > ul > li > a')).toHaveText(['Webbed', 'Resolve Hits']);
   await expect(page.locator('#weapon_traits-web > ul > li > a').first()).toHaveAttribute('href', '#conditions-webbed');
@@ -507,21 +512,20 @@ test('groups every action under each of its tags with separate drill-downs', asy
     });
   });
   expect(actual.map(group => group.name)).toEqual([
-    'Bulging biceps', 'Close combat', 'Condition: Out of Ammo', 'Condition: Panicked Pet',
-    'Heavy', 'Interactions', 'Move', 'Ranged attack (heavy)', 'Ranged attack (not heavy)',
-    'Ranged attack (vehicle)', 'Status: Engaged',
-    'Status: Seriously Injured / Damaged', 'Wyrd',
+    'Active', 'Bulging biceps', 'Close combat', 'Engaged', 'Heavy', 'Interactions',
+    'Move', 'Move into contact', 'Out of Ammo', 'Panicked Pet', 'Ranged attack',
+    'Seriously Damaged', 'Seriously Injured', 'Vehicle', 'Wyrd',
   ]);
   for (const group of actual) expect(group.actual, group.name).toEqual(group.expected);
 
   await grouped.getByRole('link', { name: 'Move', exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-group-move');
-  await expect(page.locator('#actions-group-move > ul > li').first()).toHaveText('Braced Shot (Double, Heavy)');
+  await expect(page.locator('#actions-group-move > ul > li').first()).toHaveText('Braced Shot (Double)');
   await page.locator('#actions-group-move').getByRole('link', { name: 'Charge', exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-group-move-charge');
   await expect(page.getByRole('heading', { name: 'Charge (Double)', level: 1 })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).locator('li')).toHaveText(['Reference', 'Actions (Group)', 'Move', 'Charge (Double)']);
-  await expect(page.locator('#actions-group-move-charge > ul > li > a')).toHaveText(['Movement', 'Close Combat']);
+  await expect(page.locator('#actions-group-move-charge > ul > li > a')).toHaveText(['Movement', 'Close Combat', 'Moving into contact', 'Vehicle Subtypes', 'Active']);
   await page.goBack();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-group-move');
   await page.goto(`${rulesPage}#actions-group-close-combat-charge`);
@@ -545,7 +549,7 @@ test('labels action resolution, restrictions, and additional information separat
   const paragraphs = page.locator('#actions-braced-shot > p');
   await expect(paragraphs).toHaveText([
     'Resolution: Make a Ranged Attack.',
-    'Restrictions: Heavy weapons only.',
+    'Restrictions: Can only be used with a Heavy weapon.',
     'Additional information: The Bulging Biceps skill allows the fighter to move up to Initiative inches before or after shooting.',
   ]);
   await expect(paragraphs.nth(2).getByRole('link', { name: 'Bulging Biceps' })).toHaveAttribute('href', '#skills-bulging-biceps');
@@ -559,7 +563,7 @@ test('filters the action reference and navigates to action and related rules', a
   const list = page.locator('.action-list');
   const filter = page.getByLabel('Filter actions by tag');
   const visibleActions = list.locator('li:visible a');
-  await expect(list.locator('li').filter({ has: page.getByRole('link', { name: 'Aimed Shot', exact: true }) })).toHaveText('Aimed Shot (Double, Not heavy)');
+  await expect(list.locator('li').filter({ has: page.getByRole('link', { name: 'Aimed Shot', exact: true }) })).toHaveText('Aimed Shot (Double)');
   await expect(list.locator('li').filter({ has: page.getByRole('link', { name: 'Concentrate', exact: true }) })).toHaveText('Concentrate (Single)');
   await expect(visibleActions).toHaveText([
     'Aimed Shot', 'Braced Shot', 'Charge', 'Concentrate', 'Conduct Repairs',
@@ -571,22 +575,20 @@ test('filters the action reference and navigates to action and related rules', a
   await filter.selectOption('Move');
   await expect(visibleActions).toHaveText(['Braced Shot', 'Charge', 'Crawl', 'Dash', 'Engage', 'Move', 'Retreat']);
   await filter.selectOption('Close combat');
-  await expect(visibleActions).toHaveText(['Charge', 'Coup de Grace', 'Engage', 'Fight', 'Retreat']);
-  await filter.selectOption('Ranged attack (not heavy)');
-  await expect(visibleActions).toHaveText(['Aimed Shot', 'Shoot']);
-  await filter.selectOption('Ranged attack (heavy)');
-  await expect(visibleActions).toHaveText(['Braced Shot']);
-  await filter.selectOption('Ranged attack (vehicle)');
-  await expect(visibleActions).toHaveText(['Fire All']);
+  await expect(visibleActions).toHaveText(['Charge', 'Coup de Grace', 'Engage', 'Fight']);
+  await filter.selectOption('Ranged attack');
+  await expect(visibleActions).toHaveText(['Aimed Shot', 'Braced Shot', 'Fire All', 'Shoot']);
+  await filter.selectOption('Vehicle');
+  await expect(visibleActions).toHaveText(['Charge', 'Fire All']);
   await filter.selectOption('Heavy');
-  await expect(visibleActions).toHaveText(['Aimed Shot', 'Braced Shot']);
-  await filter.selectOption('Status: Engaged');
+  await expect(visibleActions).toHaveText(['Braced Shot']);
+  await filter.selectOption('Engaged');
   await expect(visibleActions).toHaveText(['Fight', 'Retreat']);
-  await filter.selectOption('Condition: Out of Ammo');
+  await filter.selectOption('Out of Ammo');
   await expect(visibleActions).toHaveText(['Reload']);
   await filter.selectOption('Interactions');
   await expect(visibleActions).toHaveText(['Coup de Grace', 'Group Activation', 'Interact', 'Repair', 'Sabotage', 'Tend Wounds', 'Treat Ally']);
-  await filter.selectOption('Condition: Panicked Pet');
+  await filter.selectOption('Panicked Pet');
   await expect(visibleActions).toHaveText(['Crawl', 'Dash', 'Move', 'Retreat']);
   await visibleActions.getByText('Crawl', { exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-crawl');
@@ -594,7 +596,7 @@ test('filters the action reference and navigates to action and related rules', a
   await expect(page.locator('#actions-crawl')).not.toContainText(/Type:|Tags:|Related rules:/);
   await expect(page.locator('#actions-crawl > ul > li > a')).toHaveText(['Movement', 'Seriously Injured', 'Panicked Pets']);
   await page.getByRole('link', { name: 'Panicked Pets' }).click();
-  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-pets');
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'action-hierarchy-panicked-pets');
   await page.goBack();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-crawl');
   await page.goBack();
@@ -606,22 +608,22 @@ test('filters the action reference and navigates to action and related rules', a
   const drawer = page.locator('#page-nav-drawer');
   await drawer.getByRole('button', { name: 'Reference' }).click();
   await drawer.getByRole('link', { name: 'Actions (A-Z)', exact: true }).click();
-  await expect(drawer.getByRole('link', { name: 'Aimed Shot (Double, Not heavy)', exact: true })).toBeVisible();
+  await expect(drawer.getByRole('link', { name: 'Aimed Shot (Double)', exact: true })).toBeVisible();
   await drawer.getByRole('link', { name: 'Shoot (Single, Not heavy)', exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-shoot');
   await expect(drawer).toHaveAttribute('aria-hidden', 'true');
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).locator('li')).toHaveText(['Reference', 'Actions (A-Z)', 'Shoot (Single, Not heavy)']);
   await page.getByRole('button', { name: 'Open section navigation' }).click();
   await drawer.getByRole('searchbox', { name: 'Search rules' }).fill('aimed shot');
-  await expect(drawer.getByRole('list', { name: 'Search results' }).locator('a[href="#actions-aimed-shot"]')).toContainText('Aimed Shot (Double, Not heavy)');
+  await expect(drawer.getByRole('list', { name: 'Search results' }).locator('a[href="#actions-aimed-shot"]')).toContainText('Aimed Shot (Double)');
 });
 
 test('links shared tag rules without duplicates', async ({ page }) => {
   await page.goto(`${rulesPage}#actions-charge`);
   const action = page.locator('#actions-charge');
   const links = action.locator(':scope > ul > li > a');
-  await expect(links).toHaveText(['Movement', 'Close Combat']);
-  expect(await links.evaluateAll(elements => elements.map(element => element.getAttribute('href')))).toEqual(['#movement', '#close-combat']);
+  await expect(links).toHaveText(['Movement', 'Close Combat', 'Moving into contact', 'Vehicle Subtypes', 'Active']);
+  expect(await links.evaluateAll(elements => elements.map(element => element.getAttribute('href')))).toEqual(['#movement', '#close-combat', '#movement-moving-into-contact', '#model-types-vehicle-subtypes', '#statuses-active']);
   await links.getByText('Close Combat', { exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'close-combat');
   await page.goBack();
@@ -635,16 +637,16 @@ test('links shared tag rules without duplicates', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Maintain Control (Free or Single)', level: 1 })).toBeVisible();
   const expectedLinks = {
     'actions-aimed-shot': {
-      titles: ['Ranged Attack', 'Heavy'],
-      hrefs: ['#ranged-attack', '#weapon_traits-heavy'],
+      titles: ['Ranged Attack', 'Active'],
+      hrefs: ['#ranged-attack', '#statuses-active'],
     },
     'actions-braced-shot': {
-      titles: ['Movement', 'Ranged Attack', 'Bulging Biceps', 'Heavy'],
-      hrefs: ['#movement', '#ranged-attack', '#skills-bulging-biceps', '#weapon_traits-heavy'],
+      titles: ['Movement', 'Ranged Attack', 'Heavy', 'Bulging Biceps', 'Active'],
+      hrefs: ['#movement', '#ranged-attack', '#weapon_traits-heavy', '#skills-bulging-biceps', '#statuses-active'],
     },
     'actions-fire-all': {
-      titles: ['Ranged Attack'],
-      hrefs: ['#ranged-attack'],
+      titles: ['Ranged Attack', 'Vehicle Subtypes', 'Active'],
+      hrefs: ['#ranged-attack', '#model-types-vehicle-subtypes', '#statuses-active'],
     },
   };
   for (const id of ['actions-aimed-shot', 'actions-braced-shot', 'actions-fire-all']) {
@@ -655,13 +657,13 @@ test('links shared tag rules without duplicates', async ({ page }) => {
   }
   await page.goto(`${rulesPage}#actions-reload`);
   const reloadLinks = page.locator('#actions-reload > ul > li > a');
-  await expect(reloadLinks).toHaveText(['Out of Ammo']);
+  await expect(reloadLinks).toHaveText(['Out of Ammo', 'Active']);
   await reloadLinks.getByText('Out of Ammo', { exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'conditions-out-of-ammo');
   await page.goto(`${rulesPage}#actions-coup-de-grace`);
-  await expect(page.locator('#actions-coup-de-grace > ul > li > a')).toHaveText(['Close Combat', 'Interactions']);
+  await expect(page.locator('#actions-coup-de-grace > ul > li > a')).toHaveText(['Close Combat', 'Interactions', 'Active']);
   await page.goto(`${rulesPage}#actions-retreat`);
-  await expect(page.locator('#actions-retreat > ul > li > a')).toHaveText(['Movement', 'Engaged', 'Panicked Pets', 'Close Combat']);
+  await expect(page.locator('#actions-retreat > ul > li > a')).toHaveText(['Movement', 'Engaged', 'Panicked Pets']);
 });
 
 test('shows an accessible home link without JavaScript errors', async ({ page }) => {
@@ -746,7 +748,7 @@ test.describe('without JavaScript', () => {
     await expect(page.getByLabel('Filter actions by tag')).toBeHidden();
     await expect(page.locator('#actions-charge > summary')).toHaveText('Charge (Double)');
     await page.locator('#actions-charge > summary').click();
-    await expect(page.locator('#actions-charge > ul > li > a')).toHaveText(['Movement', 'Close Combat']);
+    await expect(page.locator('#actions-charge > ul > li > a')).toHaveText(['Movement', 'Close Combat', 'Moving into contact', 'Vehicle Subtypes', 'Active']);
   });
 
   test('shows unfiltered skills and traits and their related links', async ({ page }) => {
@@ -757,7 +759,7 @@ test.describe('without JavaScript', () => {
     await expect(skills.locator(':scope:visible')).toHaveCount(await skills.count());
     await expect(page.getByLabel('Filter skills by tag')).toBeHidden();
     await page.locator('#skills-catfall > summary').click();
-    await expect(page.locator('#skills-catfall > ul > li > a')).toHaveText(['Falling', 'Suppressed']);
+    await expect(page.locator('#skills-catfall > ul > li > a')).toHaveText(['Falling']);
 
     await page.locator('#weapon-traits > summary').click();
     const traits = page.locator('#weapon-traits > ul > li');
@@ -778,9 +780,9 @@ test.describe('without JavaScript', () => {
     await page.locator('#model-types-vehicle-subtypes > summary').click();
     await page.locator('#model-types-vehicle-subtypes-walker > summary').click();
     await expect(page.locator('#model-types-vehicle-subtypes-walker')).toContainText('highly manoeuvrable');
-    await page.locator('#actions > summary').click();
-    await page.locator('#actions-engaged > summary').click();
-    await expect(page.locator('#actions-engaged')).toContainText('actions are limited to');
+    await page.locator('#action-hierarchy > summary').click();
+    await page.locator('#action-hierarchy-engaged > summary').click();
+    await expect(page.locator('#action-hierarchy-engaged')).toContainText('actions are limited to');
     await page.locator('#weapon-traits > summary').click();
     await page.locator('#weapon_traits-blaze > summary').click();
     await expect(page.locator('#weapon_traits-blaze')).toContainText('additional hit');
@@ -914,10 +916,10 @@ test('ranks word-start matches ahead of mid-word matches', async ({ page }) => {
 
   await search.fill('action');
   const hrefs = await results.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
-  expect(hrefs.indexOf('#actions')).toBeGreaterThanOrEqual(0);
+  expect(hrefs.indexOf('#action-hierarchy')).toBeGreaterThanOrEqual(0);
   expect(hrefs.indexOf('#actions-atoz')).toBeGreaterThanOrEqual(0);
   expect(hrefs.indexOf('#interactions')).toBeGreaterThan(hrefs.indexOf('#actions-atoz'));
-  expect(hrefs.indexOf('#actions')).toBeLessThan(hrefs.indexOf('#interactions'));
+  expect(hrefs.indexOf('#action-hierarchy')).toBeLessThan(hrefs.indexOf('#interactions'));
 
   await search.fill('shoot');
   const shootingHrefs = await results.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));

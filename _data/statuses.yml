@@ -1,12 +1,14 @@
 - id: statuses-out-of-action
   title: Out of Action
-  description: Roll on the D66 Lasting Injury (Fighters) or Lasting Damage (Vehicles) table.
+  description: When fighters go Out of Action they are removed from play and typically receive a lasting injury. Roll on the D66 Lasting Injury (Fighters) or Lasting Damage (Vehicles) table.
 
 - id: statuses-seriously-injured
-  aliases:
-    - statuses-seriously-damaged
-  title: Seriously Injured (Fighters) / Seriously Damaged (Vehicles)
-  description: Limited range of actions; must make a Recovery test after activating.
+  title: Seriously Injured
+  description: Applies to Fighters. Limited range of actions; must make a Recovery test after activating.
+
+- id: statuses-seriously-damaged
+  title: Seriously Damaged
+  description: Applies to Vehicles. Limited range of actions; must make a Recovery test after activating.
 
 - id: statuses-engaged
   title: Engaged

@@ -11,17 +11,21 @@ Terrain: null
 Vehicles: null
 Weapon profiles: null
 Wounds: null
+Fighter: model-types-fighter-subtypes
+Vehicle: model-types-vehicle-subtypes
 Move: movement
+Move into contact: movement-moving-into-contact
+Falling: movement-falling
 Close combat: close-combat
 Ranged attack: ranged-attack
 Interactions: interactions
 Wyrd: wyrd-powers
-Engaged: actions-engaged
-Seriously Injured: actions-seriously-injured
-Out of Ammo: conditions-out-of-ammo
-Panicked Pet: actions-pets
-Falling: movement-falling
+Engaged: action-hierarchy-engaged
+Seriously Injured: action-hierarchy-seriously-injured
+Panicked Pet: action-hierarchy-panicked-pets
+Active: statuses-active
 Suppressed: statuses-suppressed
+Out of Ammo: conditions-out-of-ammo
 Fearsome: conditions-fearsome
 Frenzy: conditions-frenzy
 Concussed: conditions-concussed
@@ -35,5 +39,3 @@ Bottle checks: turn-structure
 Weapon traits: weapon-traits
 Heavy: weapon_traits-heavy
 Bulging biceps: skills-bulging-biceps
-Vehicle: model-types-vehicle-subtypes
-Move into contact: movement-moving-into-contact
