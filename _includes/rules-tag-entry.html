@@ -9,8 +9,20 @@
 {% endunless %}
 {% endif %}
 {% endfor %}
-{% capture body %}{{ tag_entry.description }}
+{% capture body %}
+{% if tag_entry.resolution or tag_entry.restrictions or tag_entry.additional_info %}
+{% if tag_entry.resolution %}**Resolution:** {{ tag_entry.resolution }}
 
+{% endif %}
+{% if tag_entry.restrictions %}**Restrictions:** {{ tag_entry.restrictions }}
+
+{% endif %}
+{% if tag_entry.additional_info %}**Additional information:** {{ tag_entry.additional_info }}
+
+{% endif %}
+{% else %}
+{{ tag_entry.description }}
+{% endif %}
 {% if related_ids.size > 0 %}
 <ul>
 {% for rule_id in related_ids %}
@@ -25,6 +37,45 @@
 {% unless rule_title %}
 {% assign reference_entry = reference_entries | where: "id", rule_id | first %}
 {% assign rule_title = reference_entry.title %}
+{% endunless %}
+{% unless rule_title %}
+{% for skill in site.data.skills.skills %}
+{% assign skill_id = "skills-" | append: skill.name | slugify %}
+{% if skill_id == rule_id %}
+{% assign rule_title = skill.name %}
+{% break %}
+{% endif %}
+{% endfor %}
+{% endunless %}
+{% unless rule_title %}
+{% for trait_entry in site.data.weaponTraits.weapon_traits %}
+{% assign trait_slug = trait_entry[0] | slugify %}
+{% assign trait_id = "weapon_traits-" | append: trait_slug %}
+{% if trait_id == rule_id %}
+{% assign trait = trait_entry[1] %}
+{% assign rule_title = trait.name %}
+{% break %}
+{% endif %}
+{% endfor %}
+{% endunless %}
+{% unless rule_title %}
+{% for category in site.data.modelSubtypes.model_subtypes %}
+{% assign subtype_group = category[1] %}
+{% assign subtype_group_id = "model-types-" | append: subtype_group.name | slugify %}
+{% if subtype_group_id == rule_id %}
+{% assign rule_title = subtype_group.name %}
+{% break %}
+{% endif %}
+{% for entry in subtype_group.subtypes %}
+{% assign subtype = entry[1] %}
+{% assign subtype_id = subtype_group_id | append: "-" | append: subtype.name | slugify %}
+{% if subtype_id == rule_id %}
+{% assign rule_title = subtype.name %}
+{% break %}
+{% endif %}
+{% endfor %}
+{% if rule_title %}{% break %}{% endif %}
+{% endfor %}
 {% endunless %}
 {% if rule_title %}
 <li><a href="#{{ rule_id | escape }}">{{ rule_title | escape }}</a></li>

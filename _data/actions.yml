@@ -1,169 +1,196 @@
 # Action summaries are drawn from the Resolve pages. Tags describe the
 # action or an explicitly mentioned context; they do not establish legality.
+# Each action has a resolution; restrictions and additional_info are optional.
 # Keep ids stable because they are used in public links.
 - id: actions-aimed-shot
   name: Aimed Shot
-  type: Double, Not heavy
-  tags: [Ranged attack (not heavy)]
-  description: As Shoot, with +1 to hit (not for weapons with the Heavy trait).
+  type: Double
+  tags: [Ranged attack, Active]
+  resolution: Make a [Ranged Attack](#ranged-attack) with +1 to hit.
+  restrictions: Cannot be used with a [Heavy](#weapon_traits-heavy) weapon.
 
 - id: actions-braced-shot
   name: Braced Shot
-  type: Double, Heavy
-  tags: [Ranged attack (heavy)]
-  description: Shoot with a weapon that has the Heavy trait.
+  type: Double
+  tags: [Move, Ranged attack, Heavy, Bulging biceps, Active]
+  resolution: Make a [Ranged Attack](#ranged-attack).
+  restrictions: Can only be used with a [Heavy](#weapon_traits-heavy) weapon.
+  additional_info: >-
+    The [Bulging Biceps](#skills-bulging-biceps) skill allows the fighter to
+    move up to Initiative inches before or after shooting.
 
 - id: actions-charge
   name: Charge
   type: Double
-  tags: [Move, Close combat]
-  description: >-
-    Move up to Movement + D6" towards an enemy. Make a free Fight, Coup de Grace
-    or Sabotage action as appropriate. See Movement Actions for further rules.
+  tags: [Move, Close combat, Move into contact, Vehicle, Active]
+  resolution: |-
+    Complete the following steps in order:
+    1. Nominate a target enemy within line of sight.
+    2. Move up to <b>Movement + D6"</b> towards the targeted enemy by the shortest route (even if dangerous).
+    2. Make a free [Fight](#actions-fight), [Coup de Grace](#actions-coup-de-grace) or [Sabotage](#actions-sabotage) action as appropriate.
+  additional_info: See [Move into contact](#movement-moving-into-contact) for further details on additional freedoms and restrictions for resolving the movement.
 
 - id: actions-concentrate
   name: Concentrate
   type: Single
-  tags: [Wyrd]
-  description: +1 modifier to the Manifesting Willpower check made this activation.
+  tags: [Wyrd, Active]
+  resolution: Gain a +1 modifier to the Manifesting Willpower check made this activation.
 
 - id: actions-conduct-repairs
   name: Conduct Repairs
   type: Double
-  tags: ["Status: Seriously Injured / Damaged"]
-  description: A Seriously Damaged vehicle rolls an extra Injury die when making its Recovery test.
+  tags: [Seriously Damaged, Active]
+  resolution: Roll an extra Injury die when making a Recovery test.
+  restrictions: Seriously Damaged vehicles only.
 
 - id: actions-coup-de-grace
   name: Coup de Grace
   type: Single
-  tags: [Close combat, Interactions]
-  description: >-
-    Against a Seriously Injured fighter within 1": both models roll a D6 and add
-    Strength; if tied, or the attacker is higher, the target is taken Out of Action.
+  tags: [Close combat, Interactions, Active]
+  resolution: >-
+    Both models roll a D6 and add their Strength. If tied, or the attacker has
+    the higher result, the target is taken Out of Action.
+  restrictions: Target a Seriously Injured fighter within 1".
 
 - id: actions-crawl
   name: Crawl
   type: Double
-  tags: [Move, "Status: Seriously Injured / Damaged", "Condition: Panicked Pet"]
-  description: A Seriously Injured fighter moves up to Strength".
+  tags: [Move, Seriously Injured, Panicked Pet]
+  resolution: Move up to Strength".
+  restrictions: Seriously Injured fighters only.
 
 - id: actions-dash
   name: Dash
   type: Double
-  tags: [Move, "Condition: Panicked Pet"]
-  description: Move up to (Movement + Initiative)".
+  tags: [Move, Panicked Pet, Active]
+  resolution: Move up to (Movement + Initiative)".
 
 - id: actions-desperate-escape
   name: Desperate Escape
   type: Double
-  tags: ["Status: Seriously Injured / Damaged"]
-  description: >-
-    Goes Out of Action. Roll a D6: on a 1 or 2, also roll on the Lasting Injury
-    (D66, Fighters) or Lasting Damage (D66, Vehicles) table.
+  tags: [Seriously Injured]
+  resolution: The fighter goes Out of Action.
+  restrictions: >-
+    Only available to a Seriously Injured fighter or Seriously Damaged vehicle.
+  additional_info: >-
+    Roll a D6. On a 1 or 2, also roll on the Lasting Injury (D66, Fighters) or
+    Lasting Damage (D66, Vehicles) table.
 
 - id: actions-engage
   name: Engage
   type: Single
-  tags: [Move, Close combat]
-  description: >-
-    Pick a target enemy model and move up to D6" towards it. Then make a free
-    Fight, Coup de Grace or Sabotage action as appropriate. See Movement Actions
-    for further rules.
+  tags: [Move, Close combat, Move into contact, Active]
+  resolution: >-
+    Choose an enemy model and move up to D6" towards it. Then make a free Fight,
+    Coup de Grace or Sabotage action as appropriate.
+  additional_info: See Movement Actions for further rules.
 
 - id: actions-fight
   name: Fight
   type: Double
-  tags: [Close combat, "Status: Engaged"]
-  description: Resolve close combat.
+  tags: [Close combat, Engaged]
+  resolution: Resolve close combat.
 
 - id: actions-fire-all
   name: Fire All
   type: Double
-  tags: [Ranged attack (vehicle)]
-  description: >-
+  tags: [Ranged attack, Vehicle, Active]
+  resolution: >-
     Fire all of the model's weapons, including Heavy ones, each at a target
     declared before any rolls are made.
 
 - id: actions-group-activation
   name: Group Activation
   type: Single
-  tags: [Interactions]
-  description: >-
-    Select any number of Active fighters within 3" and make a Leadership check
-    (stacking -1 for each additional fighter beyond the first). If passed, all
-    chosen fighters activate immediately, one after another.
+  tags: [Interactions, Active]
+  resolution: >-
+    Make a Leadership check. If passed, all chosen fighters activate
+    immediately, one after another.
+  restrictions: Select any number of Active fighters within 3".
+  additional_info: >-
+    Apply a -1 modifier for each additional fighter beyond the first.
 
 - id: actions-interact
   name: Interact
   type: Single
   tags: [Interactions]
-  description: Interact with an object or terrain feature; effects vary.
+  resolution: Interact with an object or terrain feature.
+  additional_info: The effects vary by object or terrain feature.
 
 - id: actions-maintain-control
   name: Maintain Control
   type: Free or Single
-  tags: [Wyrd]
-  description: >-
-    Willpower check. If passed, the power remains until the end of the model's
-    next activation; if failed, it ends immediately. The Single-action version
-    gives +3 to the check; the Free version is made at the start of the
-    activation with no modifier.
+  tags: [Wyrd, Active]
+  resolution: >-
+    Make a Willpower check. If passed, the power remains until the end of the
+    model's next activation; if failed, it ends immediately.
+  additional_info: >-
+    The Single-action version gives +3 to the check. The Free version is made at
+    the start of the activation with no modifier.
 
 - id: actions-manifest-wyrd-power
   name: Manifest Wyrd Power
   type: Varies by power
   tags: [Wyrd]
-  description: >-
-    The activating Wyrd makes a Manifesting Willpower check; an opposing Wyrd
-    may make a Disrupting Willpower check. See Wyrd Powers for disruption and
-    Perils of the Warp rules.
+  resolution: The activating Wyrd makes a Manifesting Willpower check.
+  restrictions: Only a Wyrd may perform this action.
+  additional_info: >-
+    An opposing Wyrd may make a Disrupting Willpower check. See Wyrd Powers for
+    disruption and Perils of the Warp rules.
 
 - id: actions-move
   name: Move
   type: Single
-  tags: [Move, "Condition: Panicked Pet"]
-  description: Move up to Movement".
+  tags: [Move, Panicked Pet, Active]
+  resolution: Move up to Movement".
 
 - id: actions-reload
   name: Reload
   type: Single
-  tags: ["Condition: Out of Ammo"]
-  description: Reload a ranged weapon that is Out of Ammo.
+  tags: [Out of Ammo, Active]
+  resolution: Reload a ranged weapon.
+  restrictions: The weapon must be Out of Ammo.
 
 - id: actions-repair
   name: Repair
   type: Single
-  tags: [Interactions]
-  description: A Seriously Damaged vehicle within 1" immediately makes a Recovery test.
+  tags: [Interactions, Active]
+  resolution: The vehicle immediately makes a Recovery test.
+  restrictions: Target a Seriously Damaged vehicle within 1".
 
 - id: actions-retreat
   name: Retreat
   type: Double
-  tags: [Move, "Status: Engaged", "Condition: Panicked Pet", Close combat]
-  description: Move up to Initiative" out of engagement.
+  tags: [Move, Engaged, Panicked Pet]
+  resolution: Move up to Initiative" out of engagement.
+  restrictions: The fighter must be Engaged.
 
 - id: actions-sabotage
   name: Sabotage
   type: Single
-  tags: [Interactions]
-  description: >-
-    Against a Seriously Damaged vehicle within 1": if the attacker passes an
-    Intelligence check, the target is taken Out of Action.
+  tags: [Interactions, Active]
+  resolution: >-
+    If the attacker passes an Intelligence check, the target is taken Out of
+    Action.
+  restrictions: Target a Seriously Damaged vehicle within 1".
 
 - id: actions-shoot
   name: Shoot
   type: Single, Not heavy
-  tags: [Ranged attack (not heavy)]
-  description: Make an attack with a ranged weapon (not one with the Heavy trait).
+  tags: [Ranged attack, Active]
+  resolution: Make a Ranged Attack.
+  restrictions: Cannot use a Heavy weapon.
 
 - id: actions-tend-wounds
   name: Tend Wounds
   type: Double
-  tags: [Interactions, "Status: Seriously Injured / Damaged"]
-  description: A Seriously Injured fighter rolls an extra Injury die when making its Recovery test.
+  tags: [Interactions, Seriously Injured]
+  resolution: Roll an extra Injury die when making a Recovery test.
+  restrictions: Seriously Injured fighters only.
 
 - id: actions-treat-ally
   name: Treat Ally
   type: Single
-  tags: [Interactions]
-  description: A Seriously Injured fighter within 1" immediately makes a Recovery test.
+  tags: [Interactions, Active]
+  resolution: The fighter immediately makes a Recovery test.
+  restrictions: Target a Seriously Injured fighter within 1".

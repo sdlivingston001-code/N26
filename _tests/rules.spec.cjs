@@ -9,6 +9,7 @@ test('declares all reference tags and resolves registered rule destinations', as
   const files = [
     '_data/tags.yml', '_data/actions.yml', '_data/skills.yml',
     '_data/weaponTraits.yml', '_data/conditions.yml', '_data/statuses.yml',
+    '_data/modelSubtypes.yml',
   ];
   const json = execFileSync('ruby', [
     '-rjson', '-ryaml', '-e',
@@ -17,6 +18,14 @@ test('declares all reference tags and resolves registered rule destinations', as
        file.sub(%r{\\A_rules/(resolve|reference)/}, '').sub(/\\.md\\z/, '').tr('/', '-')
      end
      rule_ids.concat((data[4] + data[5]).map { |entry| entry['id'] })
+     slug = ->(value) { value.downcase.gsub(/[^a-z0-9]+/, '-').gsub(/\\A-|-\\z/, '') }
+     rule_ids.concat(data[2]['skills'].map { |skill| "skills-#{slug.call(skill['name'])}" })
+     rule_ids.concat(data[3]['weapon_traits'].keys.map { |name| "weapon_traits-#{slug.call(name)}" })
+     data[6]['model_subtypes'].each_value do |group|
+       group_id = slug.call("model-types-#{group['name']}")
+       rule_ids << group_id
+       rule_ids.concat(group['subtypes'].values.map { |subtype| slug.call("#{group_id}-#{subtype['name']}") })
+     end
      puts JSON.generate(data: data, rule_ids: rule_ids)`,
     ...files,
   ], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8' });
@@ -37,6 +46,17 @@ test('declares all reference tags and resolves registered rule destinations', as
       }
     }
   }
+  for (const action of actions) {
+    expect(typeof action.resolution, `${action.name}: missing resolution`).toBe('string');
+    expect(action.resolution.trim(), `${action.name}: resolution must not be empty`).not.toBe('');
+    expect(Object.hasOwn(action, 'description'), `${action.name}: use the action fields`).toBe(false);
+    for (const field of ['restrictions', 'additional_info']) {
+      if (Object.hasOwn(action, field)) {
+        expect(typeof action[field], `${action.name}: ${field} must be a string`).toBe('string');
+        expect(action[field].trim(), `${action.name}: ${field} must not be empty`).not.toBe('');
+      }
+    }
+  }
 
   await page.goto(rulesPage);
   const ids = await page.locator('.main details[id]').evaluateAll(elements => elements.map(element => element.id));
@@ -51,6 +71,15 @@ test('declares all reference tags and resolves registered rule destinations', as
     }
   }
   await expect(page.locator('.main li').filter({ hasText: 'Unknown rule:' })).toHaveCount(0);
+  await expect(page.locator('#actions-aimed-shot a[href="#weapon_traits-heavy"]')).toHaveText('Heavy');
+});
+
+test('links a tag to the vehicle subtype group', async ({ page }) => {
+  await page.goto(`${rulesPage}#actions-fire-all`);
+  const link = page.locator('#actions-fire-all > ul > li > a').getByText('Vehicle Subtypes', { exact: true });
+  await expect(link).toHaveAttribute('href', '#model-types-vehicle-subtypes');
+  await link.click();
+  await expect(page.locator('.nav-view')).toHaveAttribute('id', 'model-types-vehicle-subtypes');
 });
 
 test('preserves existing rule anchors and reports broken links or duplicate IDs', async ({ page }) => {
@@ -478,8 +507,8 @@ test('groups every action under each of its tags with separate drill-downs', asy
     });
   });
   expect(actual.map(group => group.name)).toEqual([
-    'Close combat', 'Condition: Out of Ammo', 'Condition: Panicked Pet',
-    'Interactions', 'Move', 'Ranged attack (heavy)', 'Ranged attack (not heavy)',
+    'Bulging biceps', 'Close combat', 'Condition: Out of Ammo', 'Condition: Panicked Pet',
+    'Heavy', 'Interactions', 'Move', 'Ranged attack (heavy)', 'Ranged attack (not heavy)',
     'Ranged attack (vehicle)', 'Status: Engaged',
     'Status: Seriously Injured / Damaged', 'Wyrd',
   ]);
@@ -487,7 +516,7 @@ test('groups every action under each of its tags with separate drill-downs', asy
 
   await grouped.getByRole('link', { name: 'Move', exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-group-move');
-  await expect(page.locator('#actions-group-move > ul > li').first()).toHaveText('Charge (Double)');
+  await expect(page.locator('#actions-group-move > ul > li').first()).toHaveText('Braced Shot (Double, Heavy)');
   await page.locator('#actions-group-move').getByRole('link', { name: 'Charge', exact: true }).click();
   await expect(page.locator('.nav-view')).toHaveAttribute('id', 'actions-group-move-charge');
   await expect(page.getByRole('heading', { name: 'Charge (Double)', level: 1 })).toBeVisible();
@@ -511,6 +540,20 @@ test('groups every action under each of its tags with separate drill-downs', asy
   await expect(results.locator('a[href^="#actions-group-"]')).toHaveCount(0);
 });
 
+test('labels action resolution, restrictions, and additional information separately', async ({ page }) => {
+  await page.goto(`${rulesPage}#actions-braced-shot`);
+  const paragraphs = page.locator('#actions-braced-shot > p');
+  await expect(paragraphs).toHaveText([
+    'Resolution: Make a Ranged Attack.',
+    'Restrictions: Heavy weapons only.',
+    'Additional information: The Bulging Biceps skill allows the fighter to move up to Initiative inches before or after shooting.',
+  ]);
+  await expect(paragraphs.nth(2).getByRole('link', { name: 'Bulging Biceps' })).toHaveAttribute('href', '#skills-bulging-biceps');
+
+  await page.goto(`${rulesPage}#actions-move`);
+  await expect(page.locator('#actions-move > p')).toContainText('Resolution: Move up to Movement');
+});
+
 test('filters the action reference and navigates to action and related rules', async ({ page }) => {
   await page.goto(`${rulesPage}#actions-atoz`);
   const list = page.locator('.action-list');
@@ -526,7 +569,7 @@ test('filters the action reference and navigates to action and related rules', a
     'Shoot', 'Tend Wounds', 'Treat Ally',
   ]);
   await filter.selectOption('Move');
-  await expect(visibleActions).toHaveText(['Charge', 'Crawl', 'Dash', 'Engage', 'Move', 'Retreat']);
+  await expect(visibleActions).toHaveText(['Braced Shot', 'Charge', 'Crawl', 'Dash', 'Engage', 'Move', 'Retreat']);
   await filter.selectOption('Close combat');
   await expect(visibleActions).toHaveText(['Charge', 'Coup de Grace', 'Engage', 'Fight', 'Retreat']);
   await filter.selectOption('Ranged attack (not heavy)');
@@ -535,6 +578,8 @@ test('filters the action reference and navigates to action and related rules', a
   await expect(visibleActions).toHaveText(['Braced Shot']);
   await filter.selectOption('Ranged attack (vehicle)');
   await expect(visibleActions).toHaveText(['Fire All']);
+  await filter.selectOption('Heavy');
+  await expect(visibleActions).toHaveText(['Aimed Shot', 'Braced Shot']);
   await filter.selectOption('Status: Engaged');
   await expect(visibleActions).toHaveText(['Fight', 'Retreat']);
   await filter.selectOption('Condition: Out of Ammo');
@@ -588,11 +633,25 @@ test('links shared tag rules without duplicates', async ({ page }) => {
   await expect(page.locator('#actions-atoz li').filter({ hasText: 'Unknown rule:' })).toHaveCount(0);
   await page.goto(`${rulesPage}#actions-maintain-control`);
   await expect(page.getByRole('heading', { name: 'Maintain Control (Free or Single)', level: 1 })).toBeVisible();
+  const expectedLinks = {
+    'actions-aimed-shot': {
+      titles: ['Ranged Attack', 'Heavy'],
+      hrefs: ['#ranged-attack', '#weapon_traits-heavy'],
+    },
+    'actions-braced-shot': {
+      titles: ['Movement', 'Ranged Attack', 'Bulging Biceps', 'Heavy'],
+      hrefs: ['#movement', '#ranged-attack', '#skills-bulging-biceps', '#weapon_traits-heavy'],
+    },
+    'actions-fire-all': {
+      titles: ['Ranged Attack'],
+      hrefs: ['#ranged-attack'],
+    },
+  };
   for (const id of ['actions-aimed-shot', 'actions-braced-shot', 'actions-fire-all']) {
     await page.goto(`${rulesPage}#${id}`);
     const rangedLink = page.locator(`#${id} > ul > li > a`);
-    await expect(rangedLink).toHaveText(['Ranged Attack']);
-    await expect(rangedLink).toHaveAttribute('href', '#ranged-attack');
+    await expect(rangedLink).toHaveText(expectedLinks[id].titles);
+    expect(await rangedLink.evaluateAll(elements => elements.map(element => element.getAttribute('href')))).toEqual(expectedLinks[id].hrefs);
   }
   await page.goto(`${rulesPage}#actions-reload`);
   const reloadLinks = page.locator('#actions-reload > ul > li > a');

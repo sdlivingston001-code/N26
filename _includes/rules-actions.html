@@ -2,7 +2,7 @@
 {% assign actions = site.data.actions | sort_natural: "name" %}
 {% assign tags = actions | map: "tags" | join: "|" | split: "|" | uniq | sort_natural %}
 {% if include.mode == "group" %}
-<p>Tags describe actions or explicitly mentioned contexts, not all restrictions or requirements. Consult the linked rules for eligibility.</p>
+<p>Tags group actions by topic; they do not determine whether an action is available. See its restrictions and linked rules for eligibility.</p>
 <ul>
 {% for tag in tags %}
 {% assign group_id = page.slug | append: "-" | append: tag | slugify %}
@@ -30,7 +30,7 @@
 {% include rules-entry.html id=group_id title=tag raw=group_blocks link_only=true %}
 {% endfor %}
 {% else %}
-<p>Tags describe actions or explicitly mentioned contexts, not all restrictions or requirements. Consult the linked rules for eligibility. The filter applies to this list; the navigation drawer always shows all actions.</p>
+<p>Tags group actions by topic; they do not determine whether an action is available. See its restrictions and linked rules for eligibility. The filter applies to this list; the navigation drawer always shows all actions.</p>
 {% include rules-tag-filter.html tags=tags label="actions" %}
 <ul class="action-list" data-tag-list>
 {% for action in actions %}
